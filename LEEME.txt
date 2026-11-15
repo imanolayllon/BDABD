@@ -1,0 +1,35 @@
+T3 - Diagnóstico de procesamiento de datos con Apache Spark (RDD) - Caso LogiFrío
+UPN · Base de Datos Avanzadas y Big Data · 2026-2
+Equipo: Arango Corrales, Ayllon Infantes, Pfocco Pantia, Quispe Alejos
+
+ESTRUCTURA
+----------
+00_Material_Docente/   Enunciado, plantilla del informe y notebook inicial (tal como se recibieron)
+01_Informe/            T3_Informe_BigData.pdf  (entregable 1) + .docx editable
+02_Notebook/           T3_Notebook_Resuelto.ipynb (entregable 2, ejecutado y comentado)
+                       T3_Datos_Logistica_CadenaFrio.csv (original, sin modificar)
+                       salidas/  indicadores_por_centro.csv y registros_excluidos.csv (entregable 4)
+03_Presentacion/       T3_Presentacion.pptx y .pdf (entregable 3)
+04_Guiones/            Guion de exposición (.docx/.pdf/.md) y guion del video -> USO INTERNO
+05_Auditoria/          Auditoría final con matriz de requisitos       -> USO INTERNO, no se entrega
+_build/                Scripts que generan informe, presentación y guiones -> USO INTERNO
+
+QUÉ SE ENTREGA
+--------------
+01_Informe (PDF), 02_Notebook (carpeta completa) y 03_Presentacion.
+
+CÓMO EJECUTAR EL NOTEBOOK
+-------------------------
+1. Anaconda Prompt:  conda activate etl_bi
+2. cd C:\Users\Imanol\Downloads\T3\02_Notebook
+3. jupyter lab  ->  abrir T3_Notebook_Resuelto.ipynb
+4. Kernel -> Restart Kernel and Run All Cells (unos 15 min; la celda [E01] toma ~13 min).
+   Ruta rápida para la demo: seleccionar [E01] y usar Run -> Run All Above Selected Cell.
+
+Entorno: Python 3.11.17 · PySpark/Spark 4.2.0 · Java 25.0.2 · master local[2]
+SHA-256 del CSV: 1eef9ccc829d3b59c3b4c9a3e618d28cea7bcb485d2920b30298abb1059acb6c
+
+PENDIENTE ANTES DE ENTREGAR
+---------------------------
+- Completar sección, fecha y ORCID (aparecen como "--") en el informe .docx y en la diapositiva 1.
+- Volver a exportar ambos PDF después de completar esos datos.

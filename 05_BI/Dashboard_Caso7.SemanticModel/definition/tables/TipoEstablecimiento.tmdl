@@ -1,0 +1,48 @@
+table TipoEstablecimiento
+	lineageTag: 501ca0ea-5930-5a15-88f6-c4da4bd7caa1
+
+	column TipoKey
+		dataType: int64
+		isHidden
+		lineageTag: ad63b940-5b48-5993-804e-bdd223c009b9
+		summarizeBy: none
+		sourceColumn: TipoKey
+
+		annotation SummarizationSetBy = User
+
+	column CategoriaRegistro
+		dataType: string
+		lineageTag: adb2fe91-563e-58e1-83e5-6b59faf85953
+		summarizeBy: none
+		sourceColumn: CategoriaRegistro
+
+		annotation SummarizationSetBy = User
+
+	column TipoEstablecimiento
+		dataType: string
+		lineageTag: b0a60656-0c2e-5b9b-951e-8e0f9691e291
+		summarizeBy: none
+		sourceColumn: TipoEstablecimiento
+
+		annotation SummarizationSetBy = User
+
+	column GrupoTipo
+		dataType: string
+		lineageTag: 01eb74ee-d146-59d4-8195-e1e650bfae23
+		summarizeBy: none
+		sourceColumn: GrupoTipo
+
+		annotation SummarizationSetBy = User
+
+	partition TipoEstablecimiento = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimTipoEstablecimiento"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"TipoKey", "CategoriaRegistro", "TipoEstablecimiento", "GrupoTipo"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

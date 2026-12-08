@@ -1,0 +1,670 @@
+CASO 7 - PIPELINE COMPLETO · 29/11/2026 08:49:29
+  Python   3.11.17  (C:\Users\Imanol\anaconda3\envs\etl_bi\python.exe)
+$ sqlcmd -S localhost -E -C -b -W -h -1 -Q SET NOCOUNT ON; SELECT 'SQL Server ' + CAST(SERVERPROPERTY('ProductVersion') AS VARCHAR(20)) + ' - ' + CAST(SERVERPROPERTY('Edition') AS VARCHAR(60))
+SQL Server 17.0.1000.7 - Enterprise Developer Edition (64-bit)
+  Java     encontrado: C:\Program Files\Common Files\Oracle\Java\javapath\java.EXE
+  PySpark  4.2.0
+$ C:\Users\Imanol\anaconda3\envs\etl_bi\python.exe -m pytest -q -p no:cacheprovider tests
+...........................                                              [100%]
+27 passed in 1.36s
+  [OK] Paso 0 terminado en 3 s
+
+$ sqlcmd -S localhost -E -C -b -f 65001 -W -i C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\03_SQL\01_crear_dw.sql
+Changed database context to 'master'.
+Changed database context to 'DW_PreciosCombustibles'.
+Esquema Tabla Filas
+------- ----- -----
+dw DimEmpresa 0
+dw DimLocal 0
+dw DimProducto 0
+dw DimTiempo 0
+dw DimTipoEstablecimiento 0
+dw DimUbicacion 0
+dw FactOfertaRegistrada 0
+dw FactPrecioDiario 0
+etl Ejecucion 0
+etl Incidencia 0
+
+(10 rows affected)
+  El DW existe y todas sus tablas están vacías (0 filas).
+  [OK] Paso 1 terminado en 1 s
+
+$ C:\Users\Imanol\anaconda3\envs\etl_bi\python.exe e01_diagnostico.py
+======================================================================
+FUENTE 1: LISTA DE PRECIOS DE COMBUSTIBLES (OSINERGMIN)
+======================================================================
+Filas: 497,156   Columnas: 11
+Columnas: ['fecha_emision', 'fecha_corte', 'id', 'fe_eval', 'g_premium', 'g_regular', 'diesel', 'gnv', 'glp_g', 'glp_e', 'ANON_CO_LOCAL_VENTA']
+Periodo (fe_eval): 01/01/2026 al 28/02/2026  (59 días)
+Fechas con formato inválido: 0
+Locales distintos (ANON_CO_LOCAL_VENTA): 8,825
+Filas sin código de local: 0
+Filas duplicadas exactas (sin contar id): 0
+Duplicados de clave (mismo local y mismo día): 0
+
+Completitud y rangos por producto:
+producto    con precio    vacíos  % vacío no numér.   mínimo  mediana   máximo fuera rango atípicos IQR
+g_premium      221,512   275,644    55.4%         0     1.50    15.09    24.99           2        2,385
+g_regular      256,680   240,476    48.4%         0    10.00    13.99  2000.00           2        1,953
+diesel         277,094   220,062    44.3%         0     4.15    14.50  2500.00          12        3,138
+gnv             17,788   479,368    96.4%         0     1.49     1.78    14.29           1          556
+glp_g           98,799   398,357    80.1%         0     3.72     5.82    14.29           0        1,425
+glp_e          190,026   307,130    61.8%         0    28.50    48.00   300.00          48          676
+
+Filas sin ningún precio: 11866
+
+======================================================================
+FUENTE 2: REGISTRO DE HIDROCARBUROS (OSINERGMIN, act. 27/06/2024)
+======================================================================
+
+--- 12EESS con GLP y GNV_1.csv
+Filas: 206   Columnas: 28
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 0
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 15/02/2012 al 03/04/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 206}
+Columnas de tanque: 9   ejemplo de formato: ['C1:2000:GAS LICUADO DE PETROLEO', 'C1:4500:GAS LICUADO DE PETROLEO']
+
+--- 13EESS con GNV_1.csv
+Filas: 34   Columnas: 28
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 1
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 03/05/2010 al 26/04/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 34}
+Columnas de tanque: 10   ejemplo de formato: ['C1:14500:GASOHOL 95 PLUS', 'C1:8000:GASOHOL REGULAR']
+
+--- 14Estaciones de Servicio con Gasocentro de GLP_1.csv
+Filas: 1,350   Columnas: 32
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 92
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 03/12/2010 al 26/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 1318, '22/11/2024': 2, '07/07/2024': 2}
+Columnas de tanque: 15   ejemplo de formato: ['C1:1500:GASOHOL PREMIUM C2:3500:Diesel B5 S-50', 'C1:4500:Diesel B5 S-50 C2:4500:GASOHOL 95 PLUS']
+
+--- 15Gasocentros_1.csv
+Filas: 87   Columnas: 21
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 2
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 26/07/2006 al 03/05/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 87}
+Columnas de tanque: 3   ejemplo de formato: ['1:10000:GAS LICUADO DE PETROLEO', '1:3000:GAS LICUADO DE PETROLEO']
+
+--- 16Grifos Flotantes_1.csv
+Filas: 160   Columnas: 27
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 1   RUC de persona natural (empieza en 10): 28
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 18/03/2010 al 14/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 160}
+Columnas de tanque: 12   ejemplo de formato: ['C1:6886:Diesel B5 S-50', 'C1:4500:GASOLINA 84']
+
+--- 17Grifos Rurales con almacenamiento en Cilindros_1.csv
+Filas: 612   Columnas: 24
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 528
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 23/08/1999 al 15/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 607, '10/05/2025': 1, '12/11/2024': 1}
+Columnas de tanque: 9   ejemplo de formato: ['55:GASOHOL 84 PLUS', '110:SIN PRODUCTO']
+
+--- 18Grifos y Estaciones de Servicios_1.csv
+Filas: 3,429   Columnas: 26
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 698
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 21/05/1997 al 26/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 3258, '04/06/2025': 4, '27/08/2024': 3}
+Columnas de tanque: 10   ejemplo de formato: ['C1:10000:DIESEL B5', 'C1:5000:Diesel B5 S-50']
+
+--- 25Locales de Venta de GLP_1.csv
+Filas: 5,794   Columnas: 19
+CODIGO OSINERGMIN duplicados: 1   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 8   RUC de persona natural (empieza en 10): 4572
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 06/04/2011 al 20/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 5794}
+
+Total de establecimientos en las 8 categorías: 11,672
+
+Diagnóstico guardado en: C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\07_Evidencias\diagnostico_calidad.txt
+  [OK] Paso 2 terminado en 3 s
+
+RUTA 1 │ =============================================================================
+RUTA 1 │  PASO 3. ETL: DEL CSV AL STAGING Y AL DATA WAREHOUSE
+RUTA 1 │ =============================================================================
+RUTA 1 │   · e03 precios: despivoteo, reglas RC-01 a RC-05 (atípicos por IQR)
+RUTA 1 │   · e04 registro: homologación de productos y tanques, seudonimización SHA-256
+RUTA 1 │   · e05 carga: dimensiones y luego hechos · e06 validación: conciliación fuente vs DW
+RUTA 1 │ -----------------------------------------------------------------------------
+RUTA 1 │ $ C:\Users\Imanol\anaconda3\envs\etl_bi\python.exe run_etl.py
+RUTA 2 │ =============================================================================
+RUTA 2 │  PASO 7. SPARK: INDICADORES CON DATAFRAME Y SPARKSQL
+RUTA 2 │ =============================================================================
+RUTA 2 │   · Lee el CSV ORIGINAL (no el DW) y aplica las mismas reglas de calidad (04_ETL/reglas.py)
+RUTA 2 │   · Calcula I1-I5 con SparkSQL; al final los compara con el DW (deben coincidir)
+RUTA 2 │   · Análisis complementarios: frecuencia de cambios, subida de febrero, persistencia
+RUTA 2 │ -----------------------------------------------------------------------------
+RUTA 1 │ 
+RUTA 1 │ ======================================================================
+RUTA 1 │ 2026-11-29 08:50:32  e03_transformar_precios.py
+RUTA 1 │ ======================================================================
+RUTA 1 │ Filas leídas del CSV: 497,156
+RUTA 2 │ --- celda 3/29: import os
+RUTA 1 │ Filas después del despivoteo (6 por fila original): 2,982,936
+RUTA 1 │ Filas con precio informado: 1,061,899
+RUTA 1 │ 
+RUTA 1 │ Filas válidas para FactPrecioDiario: 1,061,834
+RUTA 1 │   de ellas marcadas como atípicas:   10,046
+RUTA 1 │ Locales distintos:                   8,612
+RUTA 1 │ 
+RUTA 1 │ Incidencias por regla:
+RUTA 1 │ Regla  Accion  
+RUTA 1 │ RC-03  EXCLUIDO       65
+RUTA 1 │ RC-05  MARCADO     10046
+RUTA 1 │ 
+RUTA 1 │ Archivos generados en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\04_ETL\staging
+RUTA 1 │ 
+RUTA 1 │ ======================================================================
+RUTA 1 │ 2026-11-29 08:50:42  e04_transformar_registro.py
+RUTA 1 │ ======================================================================
+RUTA 2 │ Spark 4.2.0 | núcleos: 12
+RUTA 2 │ --- celda 5/29: crudo = spark.read.csv(str(CSV_PRECIOS), header=True, inferS
+RUTA 1 │ 12EESS con GLP y GNV_1.csv                                    206 establecimientos
+RUTA 1 │ 13EESS con GNV_1.csv                                           34 establecimientos
+RUTA 1 │ 14Estaciones de Servicio con Gasocentro de GLP_1.csv        1,350 establecimientos
+RUTA 1 │ 15Gasocentros_1.csv                                            87 establecimientos
+RUTA 1 │ 16Grifos Flotantes_1.csv                                      160 establecimientos
+RUTA 1 │ 17Grifos Rurales con almacenamiento en Cilindros_1.csv        612 establecimientos
+RUTA 1 │ 18Grifos y Estaciones de Servicios_1.csv                    3,429 establecimientos
+RUTA 2 │ Filas: 497,156  |  Columnas: 11
+RUTA 2 │ root
+RUTA 2 │  |-- fecha_emision: string (nullable = true)
+RUTA 2 │  |-- fecha_corte: string (nullable = true)
+RUTA 2 │  |-- id: string (nullable = true)
+RUTA 2 │  |-- fe_eval: string (nullable = true)
+RUTA 2 │  |-- g_premium: string (nullable = true)
+RUTA 2 │  |-- g_regular: string (nullable = true)
+RUTA 2 │  |-- diesel: string (nullable = true)
+RUTA 2 │  |-- gnv: string (nullable = true)
+RUTA 2 │  |-- glp_g: string (nullable = true)
+RUTA 2 │  |-- glp_e: string (nullable = true)
+RUTA 2 │  |-- ANON_CO_LOCAL_VENTA: string (nullable = true)
+RUTA 2 │ +-------------+-----------+---+--------+---------+---------+------+----+-----+-----+-------------------+
+RUTA 2 │ |fecha_emision|fecha_corte| id| fe_eval|g_premium|g_regular|diesel| gnv|glp_g|glp_e|ANON_CO_LOCAL_VENTA|
+RUTA 2 │ +-------------+-----------+---+--------+---------+---------+------+----+-----+-----+-------------------+
+RUTA 2 │ |     20260301|   20260301|  1|20260111|    15.49|    14.39| 14.99|NULL| NULL| NULL|         2ac1ce8a09|
+RUTA 2 │ |     20260301|   20260301|  2|20260111|    15.66|    14.68| 15.06|NULL| NULL| NULL|         361f035d29|
+RUTA 2 │ |     20260301|   20260301|  3|20260111|    14.69|    13.09| 16.75|NULL| NULL| NULL|         cb317a98d4|
+RUTA 2 │ |     20260301|   20260301|  4|20260111|     14.9|     13.6|  14.4|NULL| NULL| NULL|         cc85ec5298|
+RUTA 2 │ |     20260301|   20260301|  5|20260111|    14.35|    13.65| 14.05|NULL| 5.04| NULL|         890ebdf964|
+RUTA 2 │ +-------------+-----------+---+--------+---------+---------+------+----+-----+-----+-------------------+
+RUTA 2 │ only showing top 5 rows
+RUTA 2 │ --- celda 6/29: # Cuántos locales informan cada producto: un vacío significa
+RUTA 1 │ 25Locales de Venta de GLP_1.csv                             5,794 establecimientos
+RUTA 2 │ +---------+---------+------+-----+-----+------+-------+--------+--------+
+RUTA 2 │ |g_premium|g_regular|diesel|  gnv|glp_g| glp_e|locales|   desde|   hasta|
+RUTA 2 │ +---------+---------+------+-----+-----+------+-------+--------+--------+
+RUTA 2 │ |   221512|   256680|277094|17788|98799|190026|   8825|20260101|20260228|
+RUTA 2 │ +---------+---------+------+-----+-----+------+-------+--------+--------+
+RUTA 2 │ --- celda 8/29: # RANGO_VALIDO viene de reglas.py (el mismo del ETL)
+RUTA 1 │ 
+RUTA 1 │ Establecimientos con al menos un producto: 11,663
+RUTA 1 │ Filas para FactOfertaRegistrada:           24,455
+RUTA 1 │ 
+RUTA 1 │ Filas por producto:
+RUTA 1 │ CodigoProducto
+RUTA 1 │ GLP_E        7234
+RUTA 1 │ DIESEL       5753
+RUTA 1 │ G_REGULAR    5661
+RUTA 1 │ G_PREMIUM    3984
+RUTA 1 │ GLP_G        1599
+RUTA 1 │ GNV           224
+RUTA 1 │ 
+RUTA 1 │ Empresas distintas: 9,715   (personas naturales seudonimizadas: 5,601)
+RUTA 1 │ 
+RUTA 1 │ Incidencias por regla:
+RUTA 1 │ Regla  Accion  
+RUTA 1 │ RC-06  EXCLUIDO      1
+RUTA 1 │ RC-07  MARCADO       9
+RUTA 1 │ RC-09  EXCLUIDO    955
+RUTA 1 │ RC-10  EXCLUIDO     60
+RUTA 1 │ 
+RUTA 1 │ Archivos generados en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\04_ETL\staging
+RUTA 1 │ 
+RUTA 1 │ ======================================================================
+RUTA 1 │ 2026-11-29 08:50:52  e05_cargar_dw.py
+RUTA 1 │ ======================================================================
+RUTA 2 │ Después del despivoteo:        2,982,936
+RUTA 2 │ Con fecha y precio informado:  1,061,899
+RUTA 2 │ Precios válidos:               1,061,834   (DW: 1,061,834)
+RUTA 2 │ --- celda 10/29: precios.createOrReplaceTempView("precios")
+RUTA 2 │ +---------+--------+-----------+
+RUTA 2 │ |namespace|viewName|isTemporary|
+RUTA 2 │ +---------+--------+-----------+
+RUTA 2 │ |         | precios|       true|
+RUTA 2 │ +---------+--------+-----------+
+RUTA 2 │ --- celda 12/29: q1 = spark.sql("""
+RUTA 2 │ +--------------+-------+-------+----+--------------+
+RUTA 2 │ |CodigoProducto|Precios|Locales|Dias|PrecioPromedio|
+RUTA 2 │ +--------------+-------+-------+----+--------------+
+RUTA 2 │ |        DIESEL| 277082|   4958|  59|         14.69|
+RUTA 2 │ |     G_REGULAR| 256678|   4648|  59|          14.1|
+RUTA 2 │ |     G_PREMIUM| 221510|   4013|  59|         15.32|
+RUTA 2 │ |         GLP_E| 189978|   3462|  59|         48.52|
+RUTA 2 │ |         GLP_G|  98799|   1754|  59|          6.02|
+RUTA 2 │ |           GNV|  17787|    326|  59|           1.8|
+RUTA 2 │ +--------------+-------+-------+----+--------------+
+RUTA 2 │ 
+RUTA 2 │ DIESEL     Spark  277,082  DW  277,082  OK
+RUTA 2 │ G_REGULAR  Spark  256,678  DW  256,678  OK
+RUTA 2 │ G_PREMIUM  Spark  221,510  DW  221,510  OK
+RUTA 2 │ GLP_E      Spark  189,978  DW  189,978  OK
+RUTA 2 │ GLP_G      Spark   98,799  DW   98,799  OK
+RUTA 2 │ GNV        Spark   17,787  DW   17,787  OK
+RUTA 2 │ --- celda 14/29: spark.sql(f"""
+RUTA 1 │ Ejecución n.º 1: tablas vaciadas
+RUTA 1 │ 
+RUTA 1 │ Cargando dimensiones...
+RUTA 2 │ +--------------+-------+--------+
+RUTA 2 │ |CodigoProducto|Precios|Atipicos|
+RUTA 2 │ +--------------+-------+--------+
+RUTA 2 │ |        DIESEL| 277082|    2767|
+RUTA 2 │ |         GLP_E| 189978|     623|
+RUTA 2 │ |         GLP_G|  98799|    2701|
+RUTA 2 │ |           GNV|  17787|     579|
+RUTA 2 │ |     G_PREMIUM| 221510|    1493|
+RUTA 2 │ |     G_REGULAR| 256678|    1883|
+RUTA 2 │ +--------------+-------+--------+
+RUTA 2 │ Atípicos marcados por Spark: 10,046   (ETL / DW: 10,046)
+RUTA 2 │ --- celda 16/29: spark.sql("""
+RUTA 1 │   dw.DimTiempo                    10,957 filas
+RUTA 1 │   dw.DimProducto                       6 filas
+RUTA 1 │   dw.DimLocal                      8,612 filas
+RUTA 1 │   dw.DimUbicacion                  1,202 filas
+RUTA 1 │   dw.DimTipoEstablecimiento           12 filas
+RUTA 1 │   dw.DimEmpresa                    9,715 filas
+RUTA 1 │ 
+RUTA 1 │ Cargando hechos...
+RUTA 2 │ +---------+---------+---------+------+-----+-----+-----+
+RUTA 2 │ |SemanaISO|G_PREMIUM|G_REGULAR|DIESEL|  GNV|GLP_G|GLP_E|
+RUTA 2 │ +---------+---------+---------+------+-----+-----+-----+
+RUTA 2 │ |        1|     NULL|     NULL|  NULL| NULL| NULL| NULL|
+RUTA 2 │ |        2|     0.11|    -0.02| -0.17| 0.11|-0.34|-0.08|
+RUTA 2 │ |        3|     -0.2|    -0.17|  -0.3|-0.02|-0.48|-0.21|
+RUTA 2 │ |        4|    -0.24|    -0.17| -0.21|-0.03| -0.4| -0.2|
+RUTA 2 │ |        5|    -0.01|    -0.04|  0.03|  0.0|-0.53|-0.18|
+RUTA 2 │ |        6|     0.01|    -0.07| -0.19|  0.0|-0.66|-0.11|
+RUTA 2 │ |        7|     1.52|     0.76|  0.05|-0.13|-0.07| 0.01|
+RUTA 2 │ |        8|     2.24|     1.13|  0.11| 0.05| 0.02|-0.02|
+RUTA 2 │ |        9|     1.58|     0.78| -0.05| 0.15| 0.01| 0.02|
+RUTA 2 │ +---------+---------+---------+------+-----+-----+-----+
+RUTA 2 │ +--------------+-----------------+-------------------+----------------+---------------+---------------+
+RUTA 2 │ |CodigoProducto|I1_PrecioPromedio|I2_VariacionSemanal|I3_CoefVariacion|I4_BrechaMaxMin|I5_TasaAtipicos|
+RUTA 2 │ +--------------+-----------------+-------------------+----------------+---------------+---------------+
+RUTA 2 │ |        DIESEL|            14.66|              -0.05|            6.52|           5.11|            1.0|
+RUTA 2 │ |         GLP_E|            48.48|               0.02|            8.19|          23.54|           0.33|
+RUTA 2 │ |         GLP_G|             5.95|               0.01|           11.49|           3.11|           2.73|
+RUTA 2 │ |           GNV|             1.78|               0.15|            7.01|           0.59|           3.26|
+RUTA 2 │ |     G_PREMIUM|            15.29|               1.58|            7.19|           6.04|           0.67|
+RUTA 2 │ |     G_REGULAR|            14.07|               0.78|            6.63|           5.13|           0.73|
+RUTA 2 │ +--------------+-----------------+-------------------+----------------+---------------+---------------+
+RUTA 2 │ --- celda 19/29: q2 = spark.sql("""
+RUTA 2 │ +--------------+-------------+------------+-------+-------+----------------+
+RUTA 2 │ |CodigoProducto|Comparaciones|PctConCambio|Subidas|Bajadas|CambioMedioSoles|
+RUTA 2 │ +--------------+-------------+------------+-------+-------+----------------+
+RUTA 2 │ |     G_PREMIUM|       217497|        5.22|   8468|   2889|            0.52|
+RUTA 2 │ |     G_REGULAR|       252030|        4.01|   6706|   3409|            0.39|
+RUTA 2 │ |         GLP_G|        97045|        3.42|    869|   2451|            0.14|
+RUTA 2 │ |        DIESEL|       272124|         2.7|   3074|   4286|            0.26|
+RUTA 2 │ |           GNV|        17461|         1.3|     96|    131|            0.03|
+RUTA 2 │ |         GLP_E|       186516|        0.86|    555|   1043|            1.54|
+RUTA 2 │ +--------------+-------------+------------+-------+-------+----------------+
+RUTA 2 │ --- celda 21/29: q3 = spark.sql("""
+RUTA 2 │ +--------------+-------+--------+--------+-------+-------------+
+RUTA 2 │ |CodigoProducto|Locales|PctSubio|PctIgual|PctBajo|VarMedianaPct|
+RUTA 2 │ +--------------+-------+--------+--------+-------+-------------+
+RUTA 2 │ |     G_PREMIUM|   3787|    66.0|    25.3|    8.7|         3.78|
+RUTA 2 │ |     G_REGULAR|   4406|    51.6|    33.4|   15.0|         0.69|
+RUTA 2 │ |        DIESEL|   4740|    15.1|    45.0|   39.9|          0.0|
+RUTA 2 │ |         GLP_G|   1700|     9.5|    38.8|   51.7|        -0.55|
+RUTA 2 │ |           GNV|    303|     7.6|    74.9|   17.5|          0.0|
+RUTA 2 │ |         GLP_E|   3194|     4.5|    77.7|   17.8|          0.0|
+RUTA 2 │ +--------------+-------+--------+--------+-------+-------------+
+RUTA 2 │ --- celda 23/29: q4 = spark.sql("""
+RUTA 2 │ +--------------+----------------+-------------------+---------------+
+RUTA 2 │ |CodigoProducto|LocalesEvaluados|LocalesPersistentes|PctPersistentes|
+RUTA 2 │ +--------------+----------------+-------------------+---------------+
+RUTA 2 │ |         GLP_G|            1684|                420|          24.94|
+RUTA 2 │ |        DIESEL|            4736|                647|          13.66|
+RUTA 2 │ |           GNV|             301|                 37|          12.29|
+RUTA 2 │ |         GLP_E|            3247|                390|          12.01|
+RUTA 2 │ |     G_REGULAR|            4377|                434|           9.92|
+RUTA 2 │ |     G_PREMIUM|            3801|                307|           8.08|
+RUTA 2 │ +--------------+----------------+-------------------+---------------+
+RUTA 2 │ --- celda 25/29: def como_texto(df):
+RUTA 2 │ Resultados guardados en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\07_Evidencias\spark_resultados.txt (la Consulta 7 se agrega al final)
+RUTA 2 │   Indicadores de Spark listos. Esperando a que la ruta 1 termine (DW, vistas, seguridad, OLAP)...
+RUTA 1 │   dw.FactPrecioDiario          1,061,834 filas
+RUTA 1 │   dw.FactOfertaRegistrada         24,455 filas
+RUTA 1 │   etl.Incidencia                   11,136 filas
+RUTA 1 │ 
+RUTA 1 │ Carga terminada en 121 segundos
+RUTA 1 │ 
+RUTA 1 │ ======================================================================
+RUTA 1 │ 2026-11-29 08:52:58  e06_validar_carga.py
+RUTA 1 │ ======================================================================
+RUTA 1 │ 1. CONCILIACIÓN FUENTE -> DW: PRECIOS (recalculado desde el CSV original)
+RUTA 1 │   OK   filas G_PREMIUM                                  fuente:    221,510   DW:    221,510
+RUTA 1 │          promedio G_PREMIUM: fuente 15.3187   DW 15.3187
+RUTA 1 │   OK   filas G_REGULAR                                  fuente:    256,678   DW:    256,678
+RUTA 1 │          promedio G_REGULAR: fuente 14.0962   DW 14.0962
+RUTA 1 │   OK   filas DIESEL                                     fuente:    277,082   DW:    277,082
+RUTA 1 │          promedio DIESEL: fuente 14.6927   DW 14.6927
+RUTA 1 │   OK   filas GNV                                        fuente:     17,787   DW:     17,787
+RUTA 1 │          promedio GNV: fuente 1.7958   DW 1.7959
+RUTA 1 │   OK   filas GLP_G                                      fuente:     98,799   DW:     98,799
+RUTA 1 │          promedio GLP_G: fuente 6.0231   DW 6.0231
+RUTA 1 │   OK   filas GLP_E                                      fuente:    189,978   DW:    189,978
+RUTA 1 │          promedio GLP_E: fuente 48.5151   DW 48.5151
+RUTA 1 │   OK   TOTAL FactPrecioDiario                           fuente:  1,061,834   DW:  1,061,834
+RUTA 1 │ 
+RUTA 1 │ 2. CONCILIACIÓN STAGING -> DW: REGISTRO DE HIDROCARBUROS
+RUTA 1 │   OK   filas FactOfertaRegistrada                       fuente:     24,455   DW:     24,455
+RUTA 1 │   OK   establecimientos                                 fuente:     11,663   DW:     11,663
+RUTA 1 │   OK   capacidad total (redondeada)                     fuente: 104,360,865   DW: 104,360,865
+RUTA 1 │ 
+RUTA 1 │ 3. INTEGRIDAD REFERENCIAL (filas de hechos sin dimensión: deben ser 0)
+RUTA 1 │   OK   FactPrecioDiario -> DimTiempo                    fuente:          0   DW:          0
+RUTA 1 │   OK   FactPrecioDiario -> DimLocal                     fuente:          0   DW:          0
+RUTA 1 │   OK   FactPrecioDiario -> DimProducto                  fuente:          0   DW:          0
+RUTA 1 │   OK   FactOfertaRegistrada -> DimUbicacion             fuente:          0   DW:          0
+RUTA 1 │   OK   FactOfertaRegistrada -> DimEmpresa               fuente:          0   DW:          0
+RUTA 1 │   OK   FactOfertaRegistrada -> DimTipoEstablecimiento   fuente:          0   DW:          0
+RUTA 1 │ 
+RUTA 1 │ 4. TRAZABILIDAD: fila id = 16 del CSV de precios
+RUTA 1 │ fecha_emision fecha_corte id  fe_eval g_premium g_regular diesel  gnv glp_g glp_e ANON_CO_LOCAL_VENTA
+RUTA 1 │      20260301    20260301 16 20260111     17.29     15.19    NaN 1.75  5.99   NaN          28af0d1278
+RUTA 1 │  IdOrigen      Fecha CodigoLocalAnon CodigoProducto  Precio  EsAtipico
+RUTA 1 │        16 2026-01-11      28af0d1278      G_REGULAR   15.19      False
+RUTA 1 │        16 2026-01-11      28af0d1278            GNV    1.75      False
+RUTA 1 │        16 2026-01-11      28af0d1278          GLP_G    5.99      False
+RUTA 1 │        16 2026-01-11      28af0d1278      G_PREMIUM   17.29      False
+RUTA 1 │ 
+RUTA 1 │ 5. FILAS POR TABLA E INCIDENCIAS DE LA ÚLTIMA EJECUCIÓN
+RUTA 1 │                     Tabla   Filas
+RUTA 1 │             dw.DimEmpresa    9715
+RUTA 1 │               dw.DimLocal    8612
+RUTA 1 │            dw.DimProducto       6
+RUTA 1 │              dw.DimTiempo   10957
+RUTA 1 │ dw.DimTipoEstablecimiento      12
+RUTA 1 │           dw.DimUbicacion    1202
+RUTA 1 │   dw.FactOfertaRegistrada   24455
+RUTA 1 │       dw.FactPrecioDiario 1061834
+RUTA 1 │             etl.Ejecucion       1
+RUTA 1 │            etl.Incidencia   11136
+RUTA 1 │ 
+RUTA 1 │   Fuente Regla   Accion  Registros
+RUTA 1 │  PRECIOS RC-03 EXCLUIDO         65
+RUTA 1 │  PRECIOS RC-05  MARCADO      10046
+RUTA 1 │ REGISTRO RC-06 EXCLUIDO          1
+RUTA 1 │ REGISTRO RC-07  MARCADO          9
+RUTA 1 │ REGISTRO RC-09 EXCLUIDO        955
+RUTA 1 │ REGISTRO RC-10 EXCLUIDO         60
+RUTA 1 │ 
+RUTA 1 │ RESULTADO: CONFORME
+RUTA 1 │ 
+RUTA 1 │ ETL completo. Log guardado en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\07_Evidencias\etl_log.txt
+RUTA 1 │   [OK] Paso 3 terminado en 151 s
+RUTA 1 │ 
+RUTA 1 │ =============================================================================
+RUTA 1 │  PASO 4. VISTAS DE INDICADORES I1-I7
+RUTA 1 │ =============================================================================
+RUTA 1 │   · vw_IndicadoresPrecioDiario (I1, I3, I4, I5) · vw_IndicadoresPrecioSemanal (I2, con LAG)
+RUTA 1 │   · vw_CoberturaDistrital (I6) · vw_CapacidadPorTitular (I7)
+RUTA 1 │ -----------------------------------------------------------------------------
+RUTA 1 │ $ sqlcmd -S localhost -E -C -b -f 65001 -W -i C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\03_SQL\03_vistas_analiticas.sql
+RUTA 1 │ Changed database context to 'DW_PreciosCombustibles'.
+RUTA 1 │ Esquema Vista
+RUTA 1 │ ------- -----
+RUTA 1 │ dw vw_CapacidadPorTitular
+RUTA 1 │ dw vw_CoberturaDistrital
+RUTA 1 │ dw vw_IndicadoresPrecioDiario
+RUTA 1 │ dw vw_IndicadoresPrecioSemanal
+RUTA 1 │ 
+RUTA 1 │ (4 rows affected)
+RUTA 1 │   [OK] Paso 4 terminado en 0 s
+RUTA 1 │ 
+RUTA 1 │ =============================================================================
+RUTA 1 │  PASO 5. METADATOS Y SEGURIDAD
+RUTA 1 │ =============================================================================
+RUTA 1 │   · Descripción de cada tabla y columna (MS_Description) y vista etl.vw_DiccionarioDatos
+RUTA 1 │   · Roles rol_analista_bi (sin RUC ni razón social) y rol_operador_etl, con pruebas EXECUTE AS
+RUTA 1 │ -----------------------------------------------------------------------------
+RUTA 1 │ $ sqlcmd -S localhost -E -C -b -f 65001 -W -i C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\03_SQL\05_seguridad_metadatos.sql
+RUTA 1 │ Changed database context to 'DW_PreciosCombustibles'.
+RUTA 1 │ 
+RUTA 1 │ (79 rows affected)
+RUTA 1 │ Prueba Resultado
+RUTA 1 │ ------ ---------
+RUTA 1 │ Lectura de DimEmpresa sin datos restringidos 9715
+RUTA 1 │ Lectura del hecho de precios 1061834
+RUTA 1 │ 
+RUTA 1 │ (2 rows affected)
+RUTA 1 │ Prueba Resultado
+RUTA 1 │ ------ ---------
+RUTA 1 │ Lectura de RazonSocial DENEGADA (correcto)
+RUTA 1 │ 
+RUTA 1 │ (1 rows affected)
+RUTA 1 │ Prueba Resultado
+RUTA 1 │ ------ ---------
+RUTA 1 │ Lectura de etl.Incidencia DENEGADA (correcto)
+RUTA 1 │ 
+RUTA 1 │ (1 rows affected)
+RUTA 1 │ 
+RUTA 1 │ (0 rows affected)
+RUTA 1 │ Prueba Resultado
+RUTA 1 │ ------ ---------
+RUTA 1 │ Borrado en dw.DimProducto DENEGADO (correcto)
+RUTA 1 │ 
+RUTA 1 │ (1 rows affected)
+RUTA 1 │ Esquema Tabla Columnas SinDescripcion
+RUTA 1 │ ------- ----- -------- --------------
+RUTA 1 │ dw DimEmpresa 5 0
+RUTA 1 │ dw DimLocal 7 0
+RUTA 1 │ dw DimProducto 7 0
+RUTA 1 │ dw DimTiempo 13 0
+RUTA 1 │ dw DimTipoEstablecimiento 4 0
+RUTA 1 │ dw DimUbicacion 5 0
+RUTA 1 │ dw FactOfertaRegistrada 9 0
+RUTA 1 │ dw FactPrecioDiario 6 0
+RUTA 1 │ etl Ejecucion 5 0
+RUTA 1 │ etl Incidencia 8 0
+RUTA 1 │ 
+RUTA 1 │ (10 rows affected)
+RUTA 1 │   Evidencia guardada en 07_Evidencias\seguridad_metadatos_resultados.txt
+RUTA 1 │   [OK] Paso 5 terminado en 1 s
+RUTA 1 │ 
+RUTA 1 │ =============================================================================
+RUTA 1 │  PASO 6. ANÁLISIS OLAP E1-E6
+RUTA 1 │ =============================================================================
+RUTA 1 │   · ROLLUP, CUBE, pivote y drill-across entre los dos hechos
+RUTA 1 │ -----------------------------------------------------------------------------
+RUTA 1 │ $ sqlcmd -S localhost -E -C -b -f 65001 -W -s | -i C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\03_SQL\04_consultas_olap.sql
+RUTA 1 │ Changed database context to 'DW_PreciosCombustibles'.
+RUTA 1 │ CodigoProducto|Mes|Semana|Precios|PrecioPromedio
+RUTA 1 │ --------------|---|------|-------|--------------
+RUTA 1 │ G_PREMIUM|Enero|1|14715|15.14
+RUTA 1 │ G_PREMIUM|Enero|2|26018|15.16
+RUTA 1 │ G_PREMIUM|Enero|3|25936|15.12
+RUTA 1 │ G_PREMIUM|Enero|4|25889|15.09
+RUTA 1 │ G_PREMIUM|Enero|5|22357|15.09
+RUTA 1 │ G_PREMIUM|Enero|Subtotal|114915|15.12
+RUTA 1 │ G_PREMIUM|Febrero|5|3702|15.07
+RUTA 1 │ G_PREMIUM|Febrero|6|25977|15.09
+RUTA 1 │ G_PREMIUM|Febrero|7|26131|15.32
+RUTA 1 │ G_PREMIUM|Febrero|8|26418|15.66
+RUTA 1 │ G_PREMIUM|Febrero|9|22874|15.91
+RUTA 1 │ G_PREMIUM|Febrero|Subtotal|105102|15.47
+RUTA 1 │ G_PREMIUM|TOTAL|Subtotal|220017|15.29
+RUTA 1 │ G_REGULAR|Enero|1|17104|14.03
+RUTA 1 │ G_REGULAR|Enero|2|30068|14.03
+RUTA 1 │ G_REGULAR|Enero|3|30009|14.01
+RUTA 1 │ G_REGULAR|Enero|4|30092|13.98
+RUTA 1 │ G_REGULAR|Enero|5|25936|13.98
+RUTA 1 │ G_REGULAR|Enero|Subtotal|133209|14.00
+RUTA 1 │ G_REGULAR|Febrero|5|4307|13.97
+RUTA 1 │ G_REGULAR|Febrero|6|30227|13.97
+RUTA 1 │ G_REGULAR|Febrero|7|30426|14.07
+RUTA 1 │ G_REGULAR|Febrero|8|30455|14.23
+RUTA 1 │ G_REGULAR|Febrero|9|26171|14.34
+RUTA 1 │ G_REGULAR|Febrero|Subtotal|121586|14.14
+RUTA 1 │ G_REGULAR|TOTAL|Subtotal|254795|14.07
+RUTA 1 │ 
+RUTA 1 │ (26 rows affected)
+RUTA 1 │ CodigoProducto|PerfilOferta|Precios|CV_Enero|CV_Febrero
+RUTA 1 │ --------------|------------|-------|--------|----------
+RUTA 1 │ G_PREMIUM|Líquidos y gas|92848|7.45|6.84
+RUTA 1 │ G_PREMIUM|Solo líquidos|127169|7.35|6.94
+RUTA 1 │ G_REGULAR|Líquidos y gas|94565|6.53|6.23
+RUTA 1 │ G_REGULAR|Solo líquidos|160230|6.76|6.53
+RUTA 1 │ DIESEL|Líquidos y gas|92245|6.73|6.60
+RUTA 1 │ DIESEL|Solo líquidos|182070|6.34|6.41
+RUTA 1 │ GNV|Líquidos y gas|14101|6.85|6.86
+RUTA 1 │ GNV|Solo gas|3107|7.65|7.64
+RUTA 1 │ GLP_G|Líquidos y gas|90578|11.87|11.14
+RUTA 1 │ GLP_G|Solo gas|5520|10.74|10.33
+RUTA 1 │ GLP_E|Solo gas|189355|8.18|8.20
+RUTA 1 │ 
+RUTA 1 │ (11 rows affected)
+RUTA 1 │ CodigoProducto|Enero|Febrero|LunesViernes|SabadoDomingo|Total
+RUTA 1 │ --------------|-----|-------|------------|-------------|-----
+RUTA 1 │ GNV|3.14|3.38|3.33|3.06|3.26
+RUTA 1 │ GLP_G|1.83|3.73|2.84|2.47|2.73
+RUTA 1 │ DIESEL|.78|1.24|1.19|.52|1.00
+RUTA 1 │ G_REGULAR|.54|.94|.86|.41|.73
+RUTA 1 │ G_PREMIUM|.34|1.04|.77|.45|.67
+RUTA 1 │ GLP_E|.32|.34|.37|.22|.33
+RUTA 1 │ 
+RUTA 1 │ (6 rows affected)
+RUTA 1 │ Macrorregion|Departamento|Distritos|DistritosConOferta|Establecimientos|Cobertura
+RUTA 1 │ ------------|------------|---------|------------------|----------------|---------
+RUTA 1 │ Centro|AYACUCHO|62|6|8|9.68
+RUTA 1 │ Centro|HUANCAVELICA|40|7|11|17.50
+RUTA 1 │ Centro|PASCO|25|8|21|32.00
+RUTA 1 │ Centro|HUANUCO|53|21|83|39.62
+RUTA 1 │ Centro|JUNIN|69|39|171|56.52
+RUTA 1 │ Centro|ICA|33|27|123|81.82
+RUTA 1 │ Centro|Subtotal|282|108|417|38.30
+RUTA 1 │ Lima y Callao|PROV. CONST. DEL CALLAO|7|5|40|71.43
+RUTA 1 │ Lima y Callao|LIMA|83|69|509|83.13
+RUTA 1 │ Lima y Callao|Subtotal|90|74|549|82.22
+RUTA 1 │ Norte|CAJAMARCA|98|9|33|9.18
+RUTA 1 │ Norte|AMAZONAS|55|6|10|10.91
+RUTA 1 │ Norte|ANCASH|60|15|68|25.00
+RUTA 1 │ Norte|LA LIBERTAD|62|21|147|33.87
+RUTA 1 │ Norte|TUMBES|9|4|10|44.44
+RUTA 1 │ Norte|PIURA|47|23|80|48.94
+RUTA 1 │ Norte|LAMBAYEQUE|36|22|109|61.11
+RUTA 1 │ Norte|Subtotal|367|100|457|27.25
+RUTA 1 │ Oriente|LORETO|41|1|2|2.44
+RUTA 1 │ Oriente|MADRE DE DIOS|10|1|1|10.00
+RUTA 1 │ Oriente|SAN MARTIN|74|11|36|14.86
+RUTA 1 │ Oriente|UCAYALI|18|7|18|38.89
+RUTA 1 │ Oriente|Subtotal|143|20|57|13.99
+RUTA 1 │ Sur|PUNO|106|2|2|1.89
+RUTA 1 │ Sur|CUSCO|99|5|6|5.05
+RUTA 1 │ Sur|APURIMAC|27|2|2|7.41
+RUTA 1 │ Sur|MOQUEGUA|11|2|7|18.18
+RUTA 1 │ Sur|TACNA|14|3|27|21.43
+RUTA 1 │ Sur|AREQUIPA|63|21|75|33.33
+RUTA 1 │ Sur|Subtotal|320|35|119|10.94
+RUTA 1 │ PERÚ|Subtotal|1202|337|1599|28.04
+RUTA 1 │ 
+RUTA 1 │ (31 rows affected)
+RUTA 1 │ GrupoTipo|Titular|Establecimientos|CapacidadGalones|Participacion
+RUTA 1 │ ---------|-------|----------------|----------------|-------------
+RUTA 1 │ Estación con GLP|Persona jurídica|1250|12354006.46|27.78
+RUTA 1 │ Estación con GLP|Persona natural|96|649266.70|1.46
+RUTA 1 │ Estación con GLP|Todos|1346|13003273.16|29.24
+RUTA 1 │ Estación con GNV|Persona jurídica|33|353735.00|.80
+RUTA 1 │ Estación con GNV|Persona natural|1|4006.00|.01
+RUTA 1 │ Estación con GNV|Todos|34|357741.00|.80
+RUTA 1 │ Estación mixta (CL/GLP/GNV)|Persona jurídica|205|1953830.00|4.39
+RUTA 1 │ Estación mixta (CL/GLP/GNV)|Todos|205|1953830.00|4.39
+RUTA 1 │ Grifo / estación de servicio|Persona jurídica|2710|22297490.80|50.14
+RUTA 1 │ Grifo / estación de servicio|Persona natural|702|4767614.16|10.72
+RUTA 1 │ Grifo / estación de servicio|Todos|3412|27065104.96|60.87
+RUTA 1 │ Grifo flotante|Persona jurídica|126|1436209.94|3.23
+RUTA 1 │ Grifo flotante|Persona natural|24|136844.40|.31
+RUTA 1 │ Grifo flotante|Todos|150|1573054.34|3.54
+RUTA 1 │ Grifo rural|Persona jurídica|82|62003.00|.14
+RUTA 1 │ Grifo rural|Persona natural|524|451341.00|1.02
+RUTA 1 │ Grifo rural|Todos|606|513344.00|1.15
+RUTA 1 │ Todos|Persona jurídica|4406|38457275.20|86.49
+RUTA 1 │ Todos|Persona natural|1347|6009072.26|13.51
+RUTA 1 │ Todos|Todos|5753|44466347.46|100.00
+RUTA 1 │ 
+RUTA 1 │ (20 rows affected)
+RUTA 1 │ CodigoProducto|Establecimientos|Cobertura_I6|Precios|CV_I3|TasaAtipicos_I5
+RUTA 1 │ --------------|----------------|------------|-------|-----|---------------
+RUTA 1 │ GNV|224|3.83|17787|7.00|3.26
+RUTA 1 │ GLP_G|1599|28.04|98799|11.49|2.73
+RUTA 1 │ G_PREMIUM|3984|62.48|221510|7.19|.67
+RUTA 1 │ G_REGULAR|5661|81.95|256678|6.63|.73
+RUTA 1 │ DIESEL|5753|82.45|277082|6.52|1.00
+RUTA 1 │ GLP_E|7234|85.44|189978|8.19|.33
+RUTA 1 │ 
+RUTA 1 │ (6 rows affected)
+RUTA 1 │   Evidencia guardada en 07_Evidencias\olap_resultados.txt
+RUTA 1 │   [OK] Paso 6 terminado en 3 s
+RUTA 1 │ 
+RUTA 2 │   La ruta 1 terminó: se comparan los indicadores de Spark con los del DW.
+RUTA 2 │ --- celda 27/29: import pyodbc
+RUTA 2 │ +--------------+--------+-----+--------+-----+--------+-----+--------+-----+--------+-----+---------+
+RUTA 2 │ |CodigoProducto|I1_Spark|I1_DW|I2_Spark|I2_DW|I3_Spark|I3_DW|I4_Spark|I4_DW|I5_Spark|I5_DW|Resultado|
+RUTA 2 │ +--------------+--------+-----+--------+-----+--------+-----+--------+-----+--------+-----+---------+
+RUTA 2 │ |DIESEL        |14.66   |14.66|-0.05   |-0.05|6.52    |6.52 |5.11    |5.11 |1.0     |1.0  |COINCIDE |
+RUTA 2 │ |GLP_E         |48.48   |48.48|0.02    |0.02 |8.19    |8.19 |23.54   |23.54|0.33    |0.33 |COINCIDE |
+RUTA 2 │ |GLP_G         |5.95    |5.95 |0.01    |0.01 |11.49   |11.49|3.11    |3.11 |2.73    |2.73 |COINCIDE |
+RUTA 2 │ |GNV           |1.78    |1.78 |0.15    |0.15 |7.01    |7.0  |0.59    |0.58 |3.26    |3.26 |COINCIDE |
+RUTA 2 │ |G_PREMIUM     |15.29   |15.29|1.58    |1.58 |7.19    |7.19 |6.04    |6.04 |0.67    |0.67 |COINCIDE |
+RUTA 2 │ |G_REGULAR     |14.07   |14.07|0.78    |0.78 |6.63    |6.63 |5.13    |5.13 |0.73    |0.73 |COINCIDE |
+RUTA 2 │ +--------------+--------+-----+--------+-----+--------+-----+--------+-----+--------+-----+---------+
+RUTA 2 │ Productos en los que Spark y el DW coinciden en los 5 indicadores: 6 de 6
+RUTA 2 │ --- celda 29/29: spark.stop()
+RUTA 2 │   Notebook ejecutado y guardado con sus salidas: 06_Spark\Spark_Caso7.ipynb
+RUTA 2 │   [OK] Paso 7 terminado en 189 s
+RUTA 2 │ 
+  Power BI Desktop ya está abierto: vaya a su ventana y pulse Actualizar (pestaña Inicio).
+  [OK] Paso 8 terminado en 0 s
+
+  Paso 0 común Entorno y pruebas automáticas: 3 s OK
+  Paso 1 común Crear el DW vacío: 1 s OK
+  Paso 2 común Diagnóstico de calidad: 3 s OK
+  Paso 3 RUTA 1 ETL: transformar, cargar y validar: 151 s OK
+  Paso 7 RUTA 2 Spark: indicadores desde el CSV: 189 s OK
+  Paso 4 RUTA 1 Vistas de indicadores I1-I7: 0 s OK
+  Paso 5 RUTA 1 Metadatos y seguridad: 1 s OK
+  Paso 6 RUTA 1 Análisis OLAP E1-E6: 3 s OK
+  Paso 8 común Abrir el dashboard: 0 s OK
+Tiempo total: 292 s (4.9 min)
+  OK     Pruebas automáticas de las reglas: 27 superadas
+  OK     DW creado con sus 10 tablas
+  OK     FactPrecioDiario: 1,061,834 precios
+  OK     FactOfertaRegistrada: 24,455 ofertas
+  OK     4 vistas de indicadores I1-I7
+  OK     79 descripciones de metadatos (MS_Description)
+  OK     Roles rol_analista_bi y rol_operador_etl creados
+  OK     Validación de la carga: CONFORME
+  OK     Seguridad: el analista no lee RazonSocial ni la bitácora, ni puede borrar
+  OK     OLAP: escenarios E1-E6 ejecutados (6 resultados)
+  OK     Atípicos: Spark 10,046 = DW 10,046
+  OK     Indicadores I1-I5: Spark = DW en 6 de 6 productos
+  Pasos y comprobaciones registrados en el DW: etl.EjecucionPipeline y etl.VerificacionPipeline
+  Reporte de la corrida: 07_Evidencias\reporte_pipeline.html
+  Salida completa guardada en 07_Evidencias\pipeline_log.txt
+  Pipeline completo.

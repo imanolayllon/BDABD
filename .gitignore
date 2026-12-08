@@ -1,0 +1,16 @@
+# Clave de la seudonimización: nunca se versiona ni se publica
+04_ETL/sal.txt
+
+# Se regeneran en cada corrida
+04_ETL/staging/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Caché y configuración local de Power BI (el .pbix ya lleva los datos)
+05_BI/**/.pbi/cache.abf
+05_BI/**/.pbi/localSettings.json
+
+# Material interno del equipo
+01_Informe/Guion_Exposicion_Final.md
+01_Informe/Verificacion_Rubrica_EF.md

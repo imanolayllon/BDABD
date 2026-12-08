@@ -1,0 +1,41 @@
+table Ejecucion
+	lineageTag: 0f8d486e-1497-5bfe-8c57-02649d4fd195
+
+	column FechaInicio
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: b07ea1a4-e61b-589f-a1b2-937546d5703c
+		summarizeBy: none
+		sourceColumn: FechaInicio
+
+		annotation SummarizationSetBy = User
+
+	column FechaFin
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn
+		lineageTag: e46b9b40-8462-56f2-80fb-7dcead520bab
+		summarizeBy: none
+		sourceColumn: FechaFin
+
+		annotation SummarizationSetBy = User
+
+	column Estado
+		dataType: string
+		lineageTag: 071dc317-4a4b-5fb6-bb93-968d54cc4184
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = User
+
+	partition Ejecucion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="etl", Item="Ejecucion"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"FechaInicio", "FechaFin", "Estado"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

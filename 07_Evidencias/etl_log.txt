@@ -1,0 +1,136 @@
+
+======================================================================
+2026-11-29 08:50:32  e03_transformar_precios.py
+======================================================================
+Filas leídas del CSV: 497,156
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+
+Filas válidas para FactPrecioDiario: 1,061,834
+  de ellas marcadas como atípicas:   10,046
+Locales distintos:                   8,612
+
+Incidencias por regla:
+Regla  Accion  
+RC-03  EXCLUIDO       65
+RC-05  MARCADO     10046
+
+Archivos generados en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\04_ETL\staging
+
+======================================================================
+2026-11-29 08:50:42  e04_transformar_registro.py
+======================================================================
+12EESS con GLP y GNV_1.csv                                    206 establecimientos
+13EESS con GNV_1.csv                                           34 establecimientos
+14Estaciones de Servicio con Gasocentro de GLP_1.csv        1,350 establecimientos
+15Gasocentros_1.csv                                            87 establecimientos
+16Grifos Flotantes_1.csv                                      160 establecimientos
+17Grifos Rurales con almacenamiento en Cilindros_1.csv        612 establecimientos
+18Grifos y Estaciones de Servicios_1.csv                    3,429 establecimientos
+25Locales de Venta de GLP_1.csv                             5,794 establecimientos
+
+Establecimientos con al menos un producto: 11,663
+Filas para FactOfertaRegistrada:           24,455
+
+Filas por producto:
+CodigoProducto
+GLP_E        7234
+DIESEL       5753
+G_REGULAR    5661
+G_PREMIUM    3984
+GLP_G        1599
+GNV           224
+
+Empresas distintas: 9,715   (personas naturales seudonimizadas: 5,601)
+
+Incidencias por regla:
+Regla  Accion  
+RC-06  EXCLUIDO      1
+RC-07  MARCADO       9
+RC-09  EXCLUIDO    955
+RC-10  EXCLUIDO     60
+
+Archivos generados en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\04_ETL\staging
+
+======================================================================
+2026-11-29 08:50:52  e05_cargar_dw.py
+======================================================================
+Ejecución n.º 1: tablas vaciadas
+
+Cargando dimensiones...
+  dw.DimTiempo                    10,957 filas
+  dw.DimProducto                       6 filas
+  dw.DimLocal                      8,612 filas
+  dw.DimUbicacion                  1,202 filas
+  dw.DimTipoEstablecimiento           12 filas
+  dw.DimEmpresa                    9,715 filas
+
+Cargando hechos...
+  dw.FactPrecioDiario          1,061,834 filas
+  dw.FactOfertaRegistrada         24,455 filas
+  etl.Incidencia                   11,136 filas
+
+Carga terminada en 121 segundos
+
+======================================================================
+2026-11-29 08:52:58  e06_validar_carga.py
+======================================================================
+1. CONCILIACIÓN FUENTE -> DW: PRECIOS (recalculado desde el CSV original)
+  OK   filas G_PREMIUM                                  fuente:    221,510   DW:    221,510
+         promedio G_PREMIUM: fuente 15.3187   DW 15.3187
+  OK   filas G_REGULAR                                  fuente:    256,678   DW:    256,678
+         promedio G_REGULAR: fuente 14.0962   DW 14.0962
+  OK   filas DIESEL                                     fuente:    277,082   DW:    277,082
+         promedio DIESEL: fuente 14.6927   DW 14.6927
+  OK   filas GNV                                        fuente:     17,787   DW:     17,787
+         promedio GNV: fuente 1.7958   DW 1.7959
+  OK   filas GLP_G                                      fuente:     98,799   DW:     98,799
+         promedio GLP_G: fuente 6.0231   DW 6.0231
+  OK   filas GLP_E                                      fuente:    189,978   DW:    189,978
+         promedio GLP_E: fuente 48.5151   DW 48.5151
+  OK   TOTAL FactPrecioDiario                           fuente:  1,061,834   DW:  1,061,834
+
+2. CONCILIACIÓN STAGING -> DW: REGISTRO DE HIDROCARBUROS
+  OK   filas FactOfertaRegistrada                       fuente:     24,455   DW:     24,455
+  OK   establecimientos                                 fuente:     11,663   DW:     11,663
+  OK   capacidad total (redondeada)                     fuente: 104,360,865   DW: 104,360,865
+
+3. INTEGRIDAD REFERENCIAL (filas de hechos sin dimensión: deben ser 0)
+  OK   FactPrecioDiario -> DimTiempo                    fuente:          0   DW:          0
+  OK   FactPrecioDiario -> DimLocal                     fuente:          0   DW:          0
+  OK   FactPrecioDiario -> DimProducto                  fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimUbicacion             fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimEmpresa               fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimTipoEstablecimiento   fuente:          0   DW:          0
+
+4. TRAZABILIDAD: fila id = 16 del CSV de precios
+fecha_emision fecha_corte id  fe_eval g_premium g_regular diesel  gnv glp_g glp_e ANON_CO_LOCAL_VENTA
+     20260301    20260301 16 20260111     17.29     15.19    NaN 1.75  5.99   NaN          28af0d1278
+ IdOrigen      Fecha CodigoLocalAnon CodigoProducto  Precio  EsAtipico
+       16 2026-01-11      28af0d1278      G_REGULAR   15.19      False
+       16 2026-01-11      28af0d1278            GNV    1.75      False
+       16 2026-01-11      28af0d1278          GLP_G    5.99      False
+       16 2026-01-11      28af0d1278      G_PREMIUM   17.29      False
+
+5. FILAS POR TABLA E INCIDENCIAS DE LA ÚLTIMA EJECUCIÓN
+                    Tabla   Filas
+            dw.DimEmpresa    9715
+              dw.DimLocal    8612
+           dw.DimProducto       6
+             dw.DimTiempo   10957
+dw.DimTipoEstablecimiento      12
+          dw.DimUbicacion    1202
+  dw.FactOfertaRegistrada   24455
+      dw.FactPrecioDiario 1061834
+            etl.Ejecucion       1
+           etl.Incidencia   11136
+
+  Fuente Regla   Accion  Registros
+ PRECIOS RC-03 EXCLUIDO         65
+ PRECIOS RC-05  MARCADO      10046
+REGISTRO RC-06 EXCLUIDO          1
+REGISTRO RC-07  MARCADO          9
+REGISTRO RC-09 EXCLUIDO        955
+REGISTRO RC-10 EXCLUIDO         60
+
+RESULTADO: CONFORME

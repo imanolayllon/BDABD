@@ -1,0 +1,33 @@
+relationship 6003a7c3-f724-5145-91cb-116012f59735
+	fromColumn: PrecioDiario.TiempoKey
+	toColumn: Tiempo.TiempoKey
+
+relationship 1740a36b-aa91-5e15-a3ad-75e14d512001
+	fromColumn: PrecioDiario.LocalKey
+	toColumn: Local.LocalKey
+
+relationship f7070d14-0f5f-57ba-aaba-f9666dc75ea1
+	fromColumn: PrecioDiario.ProductoKey
+	toColumn: Producto.ProductoKey
+
+relationship 490f1944-7f32-5a69-8ab2-a9ac07da1469
+	fromColumn: OfertaRegistrada.ProductoKey
+	toColumn: Producto.ProductoKey
+
+relationship 51af14e3-e3d3-5d5f-8892-451bca48f5d6
+	fromColumn: OfertaRegistrada.UbicacionKey
+	toColumn: Ubicacion.UbicacionKey
+
+relationship 3bd8f9fd-432e-5d10-974d-49bdfa7ede8d
+	fromColumn: OfertaRegistrada.TipoKey
+	toColumn: TipoEstablecimiento.TipoKey
+
+relationship 62612a3c-db26-5050-9830-318f7d1aa716
+	fromColumn: OfertaRegistrada.EmpresaKey
+	toColumn: Empresa.EmpresaKey
+
+relationship bdaea820-26eb-5701-8b18-52506268e963
+	isActive: false
+	fromColumn: OfertaRegistrada.TiempoKey
+	toColumn: Tiempo.TiempoKey
+

@@ -1,0 +1,50 @@
+table VerificacionPipeline
+	lineageTag: 38bc64d3-2437-5440-91ac-f1bf54a46947
+
+	column Corrida
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		lineageTag: c3167459-cff7-563c-ac58-d60486f06e98
+		summarizeBy: none
+		sourceColumn: Corrida
+
+		annotation SummarizationSetBy = User
+
+	column Orden
+		dataType: int64
+		formatString: 0
+		lineageTag: 96a7e9e6-5ebf-550c-942b-18b9b4d033d1
+		summarizeBy: none
+		sourceColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Comprobacion
+		dataType: string
+		lineageTag: 1559c398-d733-599b-97ef-4d8c02423c7d
+		summarizeBy: none
+		sourceColumn: Comprobacion
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = User
+
+	column Resultado
+		dataType: string
+		lineageTag: dfba063d-6157-5473-a3d4-a11e5765c5b8
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = User
+
+	partition VerificacionPipeline = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = try Origen{[Schema="etl", Item="VerificacionPipeline"]}[Data] otherwise #table(type table [Corrida = datetime, Orden = Int64.Type, Comprobacion = text, Resultado = text], {}),
+				    Columnas = Table.SelectColumns(Datos, {"Corrida", "Orden", "Comprobacion", "Resultado"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

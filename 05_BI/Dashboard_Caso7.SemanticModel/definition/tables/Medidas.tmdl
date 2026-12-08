@@ -1,0 +1,577 @@
+table Medidas
+	lineageTag: 709e1d41-598d-5a91-959c-c40601f95996
+
+	measure 'Precios reportados' = COUNTROWS(PrecioDiario)
+		formatString: #,0
+		displayFolder: Precios (I1-I5)
+		lineageTag: f35757e0-e478-56d2-ad4f-9e7bfd26db72
+
+	measure 'Precios atípicos' = CALCULATE(COUNTROWS(PrecioDiario), PrecioDiario[EsAtipico] = TRUE())
+		formatString: #,0
+		displayFolder: Precios (I1-I5)
+		lineageTag: b4fba372-1e6b-5354-89cc-e32672e6ea11
+
+	measure 'Locales que reportan' = DISTINCTCOUNT(PrecioDiario[LocalKey])
+		formatString: #,0
+		displayFolder: Precios (I1-I5)
+		lineageTag: 57d85c1d-3158-5a44-a9c5-e8d752bd6f96
+
+	measure 'Precio promedio' =
+			IF(
+			    HASONEVALUE(Producto[ProductoKey]),
+			    CALCULATE(AVERAGE(PrecioDiario[Precio]), PrecioDiario[EsAtipico] = FALSE()))
+		formatString: \S\/\ #,0.00
+		displayFolder: Precios (I1-I5)
+		lineageTag: 7e847070-747e-5136-802f-1990472b17db
+
+	measure 'Precio mínimo' = CALCULATE(MIN(PrecioDiario[Precio]), PrecioDiario[EsAtipico] = FALSE())
+		formatString: \S\/\ #,0.00
+		displayFolder: Precios (I1-I5)
+		lineageTag: 40b74af3-3ba9-5ade-aa8b-4bd308590c70
+
+	measure 'Precio máximo' = CALCULATE(MAX(PrecioDiario[Precio]), PrecioDiario[EsAtipico] = FALSE())
+		formatString: \S\/\ #,0.00
+		displayFolder: Precios (I1-I5)
+		lineageTag: 6d26261f-7892-5ae0-b5e1-52f984d2fafa
+
+	measure 'Variación semanal' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			VAR actual =
+			    CALCULATE([Precio promedio], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana)
+			VAR anterior =
+			    CALCULATE([Precio promedio], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana - 1)
+			RETURN
+			    IF(HASONEVALUE(Tiempo[SemanaISO]) && NOT ISBLANK(actual) && NOT ISBLANK(anterior),
+			        DIVIDE(actual - anterior, anterior))
+		formatString: 0.00%
+		displayFolder: Precios (I1-I5)
+		lineageTag: ac63f12b-8a32-5c46-bc6e-32d365128ac0
+
+	measure 'Variación última semana' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			RETURN
+			    CALCULATE([Variación semanal], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana)
+		formatString: 0.00%
+		displayFolder: Precios (I1-I5)
+		lineageTag: 2fad48ed-ec42-560e-b147-157efe771785
+
+	measure 'Coeficiente de variación' =
+			AVERAGEX(
+			    SUMMARIZE(PrecioDiario, PrecioDiario[TiempoKey], PrecioDiario[ProductoKey]),
+			    CALCULATE(
+			        DIVIDE(STDEV.S(PrecioDiario[Precio]), AVERAGE(PrecioDiario[Precio])),
+			        PrecioDiario[EsAtipico] = FALSE()))
+		formatString: 0.00%
+		displayFolder: Precios (I1-I5)
+		lineageTag: 4ce9d9ae-1125-5093-96b4-00818b558736
+
+	measure 'Brecha máx-mín' =
+			IF(
+			    HASONEVALUE(Producto[ProductoKey]),
+			    AVERAGEX(
+			        SUMMARIZE(PrecioDiario, PrecioDiario[TiempoKey], PrecioDiario[ProductoKey]),
+			        CALCULATE([Precio máximo] - [Precio mínimo])))
+		formatString: \S\/\ #,0.00
+		displayFolder: Precios (I1-I5)
+		lineageTag: 028fcb48-f23d-505c-8e3e-73e8659d53cc
+
+	measure 'Tasa de atípicos' = DIVIDE([Precios atípicos], [Precios reportados])
+		formatString: 0.00%
+		displayFolder: Precios (I1-I5)
+		lineageTag: 7bf30025-8aab-51c0-97b1-7330f320c25a
+
+	measure Establecimientos = DISTINCTCOUNT(OfertaRegistrada[CodigoOsinergmin])
+		formatString: #,0
+		displayFolder: Oferta (I6-I7)
+		lineageTag: 9b331d20-2e3e-597c-bef5-a17d27a6714e
+
+	measure 'Ofertas registradas' = COUNTROWS(OfertaRegistrada)
+		formatString: #,0
+		displayFolder: Oferta (I6-I7)
+		lineageTag: 3b5a4d5b-a136-5e8b-ac43-baa3750707a7
+
+	measure 'Distritos con oferta' = DISTINCTCOUNT(OfertaRegistrada[UbicacionKey])
+		formatString: #,0
+		displayFolder: Oferta (I6-I7)
+		lineageTag: 5649d209-aafc-5c54-99b7-09f25db647ad
+
+	measure 'Distritos registrados' = COUNTROWS(Ubicacion)
+		formatString: #,0
+		displayFolder: Oferta (I6-I7)
+		lineageTag: a4d4036d-f95a-5d33-8be8-2b7f89f4da91
+
+	measure 'Cobertura distrital' =
+			AVERAGEX(
+			    VALUES(Producto[ProductoKey]),
+			    DIVIDE([Distritos con oferta], [Distritos registrados]))
+		formatString: 0.00%
+		displayFolder: Oferta (I6-I7)
+		lineageTag: cbcf6619-0552-5735-a192-342da219f7e9
+
+	measure 'Capacidad registrada' = IF(HASONEVALUE(Producto[ProductoKey]), SUM(OfertaRegistrada[CapacidadRegistrada]))
+		formatString: #,0.00
+		displayFolder: Oferta (I6-I7)
+		lineageTag: ba3b4d86-735f-55da-a311-24762b2c4004
+
+	measure 'Participación en capacidad' =
+			IF(
+			    HASONEVALUE(Producto[ProductoKey]),
+			    DIVIDE(
+			        SUM(OfertaRegistrada[CapacidadRegistrada]),
+			        CALCULATE(SUM(OfertaRegistrada[CapacidadRegistrada]), REMOVEFILTERS(Empresa), REMOVEFILTERS(TipoEstablecimiento))))
+		formatString: 0.00%
+		displayFolder: Oferta (I6-I7)
+		lineageTag: 9fb4f215-6d88-52aa-afb7-a91305c8ae12
+
+	measure 'Unidad de capacidad' = IF(HASONEVALUE(Producto[ProductoKey]), "en " & VALUES(Producto[UnidadCapacidad]), "elige un producto")
+		displayFolder: Oferta (I6-I7)
+		lineageTag: 29883a17-2f24-59c2-850b-d8863b58c295
+
+	measure 'Periodo de precios' =
+			VAR desde = CALCULATE(MIN(PrecioDiario[TiempoKey]))
+			VAR hasta = CALCULATE(MAX(PrecioDiario[TiempoKey]))
+			RETURN
+			    "Precios del " & FORMAT(LOOKUPVALUE(Tiempo[Fecha], Tiempo[TiempoKey], desde), "dd/mm/yyyy")
+			        & " al " & FORMAT(LOOKUPVALUE(Tiempo[Fecha], Tiempo[TiempoKey], hasta), "dd/mm/yyyy")
+			        & " · " & FORMAT([Precios reportados], "#,0") & " precios de "
+			        & FORMAT([Locales que reportan], "#,0") & " locales anónimos"
+		displayFolder: Textos
+		lineageTag: 1e993865-fb9b-5006-928e-7d9d5678bf05
+
+	measure 'Última carga del DW' =
+			VAR fin = MAX(Ejecucion[FechaFin])
+			RETURN
+			    IF(ISBLANK(fin), "Sin cargas registradas",
+			        "Última carga del DW: " & FORMAT(fin, "dd/mm/yyyy hh:nn"))
+		displayFolder: Textos
+		lineageTag: ea8c5a36-083b-54d9-a3ad-f6fde997bfdd
+
+	measure 'Incidencias registradas' = COUNTROWS(Incidencia)
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: 8f4d0ea9-7dbe-5a7e-8650-4d90839807cd
+
+	measure 'Filas excluidas' = CALCULATE(COUNTROWS(Incidencia), Incidencia[Accion] = "EXCLUIDO")
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: be5caf4a-0f33-549e-9e3e-83c65cee0baa
+
+	measure 'Filas marcadas' = CALCULATE(COUNTROWS(Incidencia), Incidencia[Accion] = "MARCADO")
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: a57a4bc0-0b25-582b-9843-88c57976caf5
+
+	measure 'Última corrida completa' = CALCULATE(MAX(EjecucionPipeline[Corrida]), ALL(EjecucionPipeline), EjecucionPipeline[Paso] = 1)
+		formatString: dd/mm/yyyy hh:nn
+		displayFolder: Calidad y operación
+		lineageTag: f10376ff-7383-536c-aa4d-8d47e704a093
+
+	measure 'Duración de la corrida (s)' =
+			VAR corrida = [Última corrida completa]
+			RETURN
+			    IF(NOT ISBLANK(corrida),
+			        DATEDIFF(
+			            CALCULATE(MIN(EjecucionPipeline[Inicio]), ALL(EjecucionPipeline), EjecucionPipeline[Corrida] = corrida),
+			            CALCULATE(MAX(EjecucionPipeline[Fin]), ALL(EjecucionPipeline), EjecucionPipeline[Corrida] = corrida),
+			            SECOND))
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: 29c49f7b-f22b-5ef8-a436-13b989952a07
+
+	measure 'Duración del paso (s)' =
+			VAR corrida = [Última corrida completa]
+			RETURN CALCULATE(SUM(EjecucionPipeline[Segundos]), EjecucionPipeline[Corrida] = corrida)
+		formatString: 0.0
+		displayFolder: Calidad y operación
+		lineageTag: ba2975cf-c535-5d36-a770-a94db1e0067c
+
+	measure Comprobaciones =
+			VAR corrida = CALCULATE(MAX(VerificacionPipeline[Corrida]), ALL(VerificacionPipeline))
+			RETURN CALCULATE(COUNTROWS(VerificacionPipeline), VerificacionPipeline[Corrida] = corrida)
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: f1ca49ba-a415-5fa5-8b6b-9080216acc6f
+
+	measure 'Comprobaciones correctas' =
+			VAR corrida = CALCULATE(MAX(VerificacionPipeline[Corrida]), ALL(VerificacionPipeline))
+			RETURN
+			    CALCULATE(COUNTROWS(VerificacionPipeline), VerificacionPipeline[Corrida] = corrida,
+			        VerificacionPipeline[Resultado] = "OK") + 0
+		formatString: #,0
+		displayFolder: Calidad y operación
+		lineageTag: 658c6efc-a37f-5328-bb7f-360400138568
+
+	measure 'Resultado de la comprobación' =
+			VAR corrida = CALCULATE(MAX(VerificacionPipeline[Corrida]), ALL(VerificacionPipeline))
+			VAR resultado = CALCULATE(MAX(VerificacionPipeline[Resultado]), VerificacionPipeline[Corrida] = corrida)
+			RETURN SWITCH(resultado, "OK", "Correcto", "ERROR", "Error")
+		displayFolder: Calidad y operación
+		lineageTag: 1f8673c0-778d-5d72-b2f8-8416090bae4b
+
+	measure 'Estado del pipeline' =
+			VAR total = [Comprobaciones]
+			VAR correctas = [Comprobaciones correctas]
+			VAR corrida = CALCULATE(MAX(VerificacionPipeline[Corrida]), ALL(VerificacionPipeline))
+			RETURN
+			    IF(ISBLANK(total),
+			        "Sin corridas verificadas: ejecute EJECUTAR_PIPELINE.bat",
+			        IF(correctas = total, "Pipeline verificado", "Pipeline con errores")
+			            & " · " & correctas & " de " & total & " comprobaciones correctas · corrida del "
+			            & FORMAT(corrida, "dd/mm/yyyy hh:nn"))
+		displayFolder: Calidad y operación
+		lineageTag: d773a322-be80-5143-b4d7-2ea17c882b8e
+
+	measure 'KPI I1' = IF(HASONEVALUE(Producto[ProductoKey]), "S/ " & FORMAT([Precio promedio], "#,0.00"), "—")
+		displayFolder: Tarjetas
+		lineageTag: 82939915-3db0-567f-bb9d-86a9949da8e2
+
+	measure 'KPI I2' = VAR v = [Variación última semana] RETURN IF(ISBLANK(v), "—", FORMAT(v, "+0.00%;-0.00%;0.00%"))
+		displayFolder: Tarjetas
+		lineageTag: c7e9e801-8b48-5ba3-bbd6-4c7f5604e874
+
+	measure 'KPI I3' = VAR v = [Coeficiente de variación] RETURN IF(ISBLANK(v), "—", FORMAT(v, "0.00%"))
+		displayFolder: Tarjetas
+		lineageTag: 53b285b2-cdcd-5589-a413-f49fa7e3ffa9
+
+	measure 'KPI I4' = IF(HASONEVALUE(Producto[ProductoKey]), "S/ " & FORMAT([Brecha máx-mín], "#,0.00"), "—")
+		displayFolder: Tarjetas
+		lineageTag: dd301cd2-02e7-5a9f-8419-0f441f22e9cd
+
+	measure 'KPI I5' = VAR v = [Tasa de atípicos] RETURN IF(ISBLANK(v), "—", FORMAT(v, "0.00%"))
+		displayFolder: Tarjetas
+		lineageTag: 9606d30a-153a-5f6e-b970-afec8154a74e
+
+	measure 'KPI capacidad' =
+			IF(HASONEVALUE(Producto[ProductoKey]),
+			    FORMAT(SUM(OfertaRegistrada[CapacidadRegistrada]), "#,0") & " " & VALUES(Producto[UnidadCapacidad]), "—")
+		displayFolder: Tarjetas
+		lineageTag: d9f8a19b-39e6-5492-9d18-715ff1914a3a
+
+	measure 'Precio última semana' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			RETURN CALCULATE([Precio promedio], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana)
+		formatString: \S\/\ #,0.00
+		displayFolder: Tarjetas
+		lineageTag: 6964b53e-4832-551b-bef5-519d9fc8c6cf
+
+	measure 'Cambio CV (pp)' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			VAR actual = CALCULATE([Coeficiente de variación], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana)
+			VAR anterior = CALCULATE([Coeficiente de variación], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana - 1)
+			RETURN IF(NOT ISBLANK(actual) && NOT ISBLANK(anterior), (actual - anterior) * 100)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Tarjetas
+		lineageTag: c83b2809-003a-5b02-87b4-cd415866c0e0
+
+	measure 'Cambio atípicos (pp)' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			VAR actual = CALCULATE([Tasa de atípicos], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana)
+			VAR anterior = CALCULATE([Tasa de atípicos], REMOVEFILTERS(Tiempo), Tiempo[Anio] = anio, Tiempo[SemanaISO] = semana - 1)
+			RETURN IF(NOT ISBLANK(actual) && NOT ISBLANK(anterior), (actual - anterior) * 100)
+		formatString: +0.00;-0.00;0.00
+		displayFolder: Tarjetas
+		lineageTag: f79b43fc-7ee4-5715-8689-d4aa6663ace6
+
+	measure 'Contexto I1' =
+			IF(HASONEVALUE(Producto[ProductoKey]),
+			    "Última semana: " & "S/ " & FORMAT([Precio última semana], "#,0.00"), "Elige un producto (cada uno tiene su unidad)")
+		displayFolder: Tarjetas
+		lineageTag: 70780792-03a4-50c3-b028-fde9a7e2d826
+
+	measure 'Contexto I2' =
+			VAR ultimo = MAX(PrecioDiario[TiempoKey])
+			VAR anio = LOOKUPVALUE(Tiempo[Anio], Tiempo[TiempoKey], ultimo)
+			VAR semana = LOOKUPVALUE(Tiempo[SemanaISO], Tiempo[TiempoKey], ultimo)
+			VAR v = [Variación última semana]
+			RETURN
+			    IF(ISBLANK(v), "Elige un producto",
+			        IF(v > 0, "Subió", IF(v < 0, "Bajó", "Sin cambio")) & " en la semana " & semana & " frente a la " & (semana - 1))
+		displayFolder: Tarjetas
+		lineageTag: 842ee421-cc0d-58eb-a90b-6b7878f43a21
+
+	measure 'Contexto I3' =
+			VAR d = [Cambio CV (pp)]
+			RETURN
+			    IF(ISBLANK(d), "Promedio del periodo",
+			        FORMAT(d, "+0.00;-0.00;0.00") & " pp frente a la semana previa")
+		displayFolder: Tarjetas
+		lineageTag: 08e9e08a-a62b-5918-81a0-7ed1fbfb6ff6
+
+	measure 'Contexto I5' =
+			VAR d = [Cambio atípicos (pp)]
+			RETURN
+			    IF(ISBLANK(d), "Promedio del periodo",
+			        FORMAT(d, "+0.00;-0.00;0.00") & " pp frente a la semana previa")
+		displayFolder: Tarjetas
+		lineageTag: 98c336ec-0345-5a2f-a39f-4c6e59e92a27
+
+	measure 'Contexto I4' =
+			IF(HASONEVALUE(Producto[ProductoKey]), "Promedio de la brecha diaria (sin atípicos)",
+			    "Elige un producto (cada uno tiene su unidad)")
+		displayFolder: Tarjetas
+		lineageTag: 3f9d6510-39c5-5cee-aa13-9f155b50e901
+
+	measure 'Color I2' = VAR v = [Variación última semana] RETURN IF(v > 0, "#C2410C", IF(v < 0, "#1A7F4B", "#5F6670"))
+		displayFolder: Tarjetas
+		lineageTag: 67f0ace9-8ebd-544a-839b-89f18c94a6ef
+
+	measure 'Color I3' = VAR d = [Cambio CV (pp)] RETURN IF(d > 0, "#C2410C", IF(d < 0, "#1A7F4B", "#5F6670"))
+		displayFolder: Tarjetas
+		lineageTag: f6483fd2-b485-54b5-8b94-bc807c10e254
+
+	measure 'Color I5' = VAR d = [Cambio atípicos (pp)] RETURN IF(d > 0, "#C2410C", IF(d < 0, "#1A7F4B", "#5F6670"))
+		displayFolder: Tarjetas
+		lineageTag: d113315c-756b-5bfb-abc6-79af9abed0fa
+
+	measure 'Contexto I6' =
+			VAR t = FILTER(ADDCOLUMNS(VALUES(Ubicacion[Departamento]), "Cob", [Cobertura distrital]), NOT ISBLANK([Cob]))
+			VAR alto = MAXX(t, [Cob])
+			VAR bajo = MINX(t, [Cob])
+			VAR dep_alto = CONCATENATEX(TOPN(1, FILTER(t, [Cob] = alto), Ubicacion[Departamento], ASC), Ubicacion[Departamento])
+			VAR dep_bajo = CONCATENATEX(TOPN(1, FILTER(t, [Cob] = bajo), Ubicacion[Departamento], ASC), Ubicacion[Departamento])
+			RETURN
+			    IF(COUNTROWS(t) > 1,
+			        "Mayor: " & UPPER(LEFT(dep_alto, 1)) & LOWER(MID(dep_alto, 2, 60)) & " " & FORMAT(alto, "0%")
+			            & " · menor: " & UPPER(LEFT(dep_bajo, 1)) & LOWER(MID(dep_bajo, 2, 60)) & " " & FORMAT(bajo, "0%"),
+			        "Distritos con oferta / distritos registrados")
+		displayFolder: Tarjetas
+		lineageTag: 36b8c8ed-58e7-5b6c-ac9c-de237d6bbbbd
+
+	measure 'Contexto capacidad' = IF(HASONEVALUE(Producto[ProductoKey]), "Capacidad total registrada", "Elige un producto (cada uno tiene su unidad)")
+		displayFolder: Tarjetas
+		lineageTag: be854c19-a4b1-5e21-8ca8-95a86ed1ca17
+
+	measure 'Contexto distritos' = "de " & FORMAT([Distritos registrados], "#,0") & " distritos registrados"
+		displayFolder: Tarjetas
+		lineageTag: c20f935d-7da0-5240-b561-ff4eadae33d8
+
+	measure 'Índice de precio' =
+			VAR primero = CALCULATE(MIN(PrecioDiario[TiempoKey]), ALLSELECTED(Tiempo))
+			VAR base =
+			    CALCULATE(AVERAGE(PrecioDiario[Precio]), PrecioDiario[EsAtipico] = FALSE(), REMOVEFILTERS(Tiempo),
+			        PrecioDiario[TiempoKey] = primero)
+			VAR actual = CALCULATE(AVERAGE(PrecioDiario[Precio]), PrecioDiario[EsAtipico] = FALSE())
+			RETURN IF(HASONEVALUE(Producto[ProductoKey]), DIVIDE(actual, base) * 100)
+		formatString: 0.0
+		displayFolder: Análisis visual
+		lineageTag: 46ba4f20-5377-5d53-9073-2231f579df43
+
+	measure 'CV por producto' =
+			VAR p = SELECTEDVALUE(ProductoEje[Producto])
+			RETURN CALCULATE([Coeficiente de variación], REMOVEFILTERS(Producto), Producto[ProductoCorto] = p)
+		formatString: 0.00%
+		displayFolder: Análisis visual
+		lineageTag: 978b0743-c752-5587-b55c-52a1bc24885c
+
+	measure 'Color CV por producto' =
+			VAR p = SELECTEDVALUE(ProductoEje[Producto])
+			VAR propio = SWITCH(p, "Premium", "#eb6834", "Regular", "#1baf7a", "Diésel", "#2a78d6", "GNV", "#008300", "GLP granel", "#e87ba4", "GLP envasado", "#eda100", "#5F6670")
+			RETURN IF(NOT ISFILTERED(Producto[ProductoCorto]) || p IN VALUES(Producto[ProductoCorto]), propio, "#D5D9DE")
+		displayFolder: Análisis visual
+		lineageTag: cbfd57ed-a38f-5c7b-abb4-12b5cd755bf2
+
+	measure 'Producto en contexto' = SELECTEDVALUE(Producto[ProductoCorto], "Varios productos")
+		displayFolder: Análisis visual
+		lineageTag: 944f7aa6-4acd-54b8-b30f-892add86b96e
+
+	measure 'Departamento elegido' = "Departamento: " & SELECTEDVALUE(Ubicacion[Departamento], "elija uno en la página Oferta (clic derecho y Obtener detalles)")
+		displayFolder: Análisis visual
+		lineageTag: 313c2275-6ce0-572e-a628-05832492976d
+
+	measure 'Fondo cobertura' =
+			VAR c = [Cobertura distrital]
+			RETURN
+			    IF(NOT ISBLANK(c),
+			        SWITCH(TRUE(), c < 0.2, "#eef4fb", c < 0.4, "#d6e6f7", c < 0.6, "#b4d0f0", c < 0.8, "#8db6e6",
+			            "#6a9fdc"))
+		displayFolder: Formato condicional
+		lineageTag: e0549dc6-8f10-5451-84b3-213eacdb9023
+
+	measure 'Fondo CV' =
+			VAR v = [Coeficiente de variación]
+			VAR mx = CALCULATE(MAXX(VALUES(Producto[ProductoCorto]), [Coeficiente de variación]), REMOVEFILTERS(Producto))
+			VAR r = DIVIDE(v, mx)
+			RETURN
+			    IF(NOT ISBLANK(v),
+			        SWITCH(TRUE(), r < 0.4, "#fff4ea", r < 0.55, "#fde0c5", r < 0.7, "#fbc495", r < 0.85, "#f7a463",
+			            "#f08437"))
+		displayFolder: Formato condicional
+		lineageTag: ab38a3a6-e43c-517f-94af-d614ce468a7f
+
+	measure 'Fondo atípicos' =
+			VAR v = [Tasa de atípicos]
+			VAR mx = CALCULATE(MAXX(VALUES(Producto[ProductoCorto]), [Tasa de atípicos]), REMOVEFILTERS(Producto))
+			VAR r = DIVIDE(v, mx)
+			RETURN
+			    IF(NOT ISBLANK(v),
+			        SWITCH(TRUE(), r < 0.4, "#fff4ea", r < 0.55, "#fde0c5", r < 0.7, "#fbc495", r < 0.85, "#f7a463",
+			            "#f08437"))
+		displayFolder: Formato condicional
+		lineageTag: 78998af3-c84d-5d4a-9dc8-eb316fa92b9f
+
+	measure 'Tendencia I1' =
+			VAR t =
+			    FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Tiempo[SemanaISO]), ALLSELECTED(Tiempo)), "Val", CALCULATE([Precio promedio])),
+			        NOT ISBLANK([Val]))
+			VAR s0 = MINX(t, Tiempo[SemanaISO])
+			VAR s1 = MAXX(t, Tiempo[SemanaISO])
+			VAR v0 = MINX(t, [Val])
+			VAR v1 = MAXX(t, [Val])
+			VAR rango = IF(v1 > v0, v1 - v0, 1)
+			VAR puntos =
+			    CONCATENATEX(t,
+			        FORMAT(4 + 110 * DIVIDE(Tiempo[SemanaISO] - s0, s1 - s0), "0.0") & ","
+			            & FORMAT(34 - 28 * ([Val] - v0) / rango, "0.0"), " ", Tiempo[SemanaISO], ASC)
+			VAR ultimo = MAXX(FILTER(t, Tiempo[SemanaISO] = s1), [Val])
+			RETURN
+			    IF(COUNTROWS(t) >= 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'>"
+			            & "<polyline points='" & puntos & "' fill='none' stroke='%231D5C73' stroke-width='2'/>"
+			            & "<circle cx='114' cy='" & FORMAT(34 - 28 * (ultimo - v0) / rango, "0.0") & "' r='3' fill='%23F2A900'/>"
+			            & "</svg>")
+		displayFolder: Imágenes
+		lineageTag: 60ca33ff-bf6e-506d-b881-25862a71c04b
+		dataCategory: ImageUrl
+
+	measure 'Tendencia I2' =
+			VAR t =
+			    FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Tiempo[SemanaISO]), ALLSELECTED(Tiempo)), "Val", CALCULATE([Variación semanal])),
+			        NOT ISBLANK([Val]))
+			VAR s0 = MINX(t, Tiempo[SemanaISO])
+			VAR s1 = MAXX(t, Tiempo[SemanaISO])
+			VAR v0 = MINX(t, [Val])
+			VAR v1 = MAXX(t, [Val])
+			VAR rango = IF(v1 > v0, v1 - v0, 1)
+			VAR puntos =
+			    CONCATENATEX(t,
+			        FORMAT(4 + 110 * DIVIDE(Tiempo[SemanaISO] - s0, s1 - s0), "0.0") & ","
+			            & FORMAT(34 - 28 * ([Val] - v0) / rango, "0.0"), " ", Tiempo[SemanaISO], ASC)
+			VAR ultimo = MAXX(FILTER(t, Tiempo[SemanaISO] = s1), [Val])
+			RETURN
+			    IF(COUNTROWS(t) >= 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'>"
+			            & "<polyline points='" & puntos & "' fill='none' stroke='%231D5C73' stroke-width='2'/>"
+			            & "<circle cx='114' cy='" & FORMAT(34 - 28 * (ultimo - v0) / rango, "0.0") & "' r='3' fill='%23F2A900'/>"
+			            & "</svg>")
+		displayFolder: Imágenes
+		lineageTag: b12b1b3a-b16b-54d2-bb3a-52c125b659fa
+		dataCategory: ImageUrl
+
+	measure 'Tendencia I3' =
+			VAR t =
+			    FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Tiempo[SemanaISO]), ALLSELECTED(Tiempo)), "Val", CALCULATE([Coeficiente de variación])),
+			        NOT ISBLANK([Val]))
+			VAR s0 = MINX(t, Tiempo[SemanaISO])
+			VAR s1 = MAXX(t, Tiempo[SemanaISO])
+			VAR v0 = MINX(t, [Val])
+			VAR v1 = MAXX(t, [Val])
+			VAR rango = IF(v1 > v0, v1 - v0, 1)
+			VAR puntos =
+			    CONCATENATEX(t,
+			        FORMAT(4 + 110 * DIVIDE(Tiempo[SemanaISO] - s0, s1 - s0), "0.0") & ","
+			            & FORMAT(34 - 28 * ([Val] - v0) / rango, "0.0"), " ", Tiempo[SemanaISO], ASC)
+			VAR ultimo = MAXX(FILTER(t, Tiempo[SemanaISO] = s1), [Val])
+			RETURN
+			    IF(COUNTROWS(t) >= 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'>"
+			            & "<polyline points='" & puntos & "' fill='none' stroke='%231D5C73' stroke-width='2'/>"
+			            & "<circle cx='114' cy='" & FORMAT(34 - 28 * (ultimo - v0) / rango, "0.0") & "' r='3' fill='%23F2A900'/>"
+			            & "</svg>")
+		displayFolder: Imágenes
+		lineageTag: 2fe6fff7-156e-5977-871e-a80811f3db1d
+		dataCategory: ImageUrl
+
+	measure 'Tendencia I4' =
+			VAR t =
+			    FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Tiempo[SemanaISO]), ALLSELECTED(Tiempo)), "Val", CALCULATE([Brecha máx-mín])),
+			        NOT ISBLANK([Val]))
+			VAR s0 = MINX(t, Tiempo[SemanaISO])
+			VAR s1 = MAXX(t, Tiempo[SemanaISO])
+			VAR v0 = MINX(t, [Val])
+			VAR v1 = MAXX(t, [Val])
+			VAR rango = IF(v1 > v0, v1 - v0, 1)
+			VAR puntos =
+			    CONCATENATEX(t,
+			        FORMAT(4 + 110 * DIVIDE(Tiempo[SemanaISO] - s0, s1 - s0), "0.0") & ","
+			            & FORMAT(34 - 28 * ([Val] - v0) / rango, "0.0"), " ", Tiempo[SemanaISO], ASC)
+			VAR ultimo = MAXX(FILTER(t, Tiempo[SemanaISO] = s1), [Val])
+			RETURN
+			    IF(COUNTROWS(t) >= 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'>"
+			            & "<polyline points='" & puntos & "' fill='none' stroke='%231D5C73' stroke-width='2'/>"
+			            & "<circle cx='114' cy='" & FORMAT(34 - 28 * (ultimo - v0) / rango, "0.0") & "' r='3' fill='%23F2A900'/>"
+			            & "</svg>")
+		displayFolder: Imágenes
+		lineageTag: dc3a77e4-eb21-5e1f-b9b7-35b819f09801
+		dataCategory: ImageUrl
+
+	measure 'Tendencia I5' =
+			VAR t =
+			    FILTER(ADDCOLUMNS(CALCULATETABLE(VALUES(Tiempo[SemanaISO]), ALLSELECTED(Tiempo)), "Val", CALCULATE([Tasa de atípicos])),
+			        NOT ISBLANK([Val]))
+			VAR s0 = MINX(t, Tiempo[SemanaISO])
+			VAR s1 = MAXX(t, Tiempo[SemanaISO])
+			VAR v0 = MINX(t, [Val])
+			VAR v1 = MAXX(t, [Val])
+			VAR rango = IF(v1 > v0, v1 - v0, 1)
+			VAR puntos =
+			    CONCATENATEX(t,
+			        FORMAT(4 + 110 * DIVIDE(Tiempo[SemanaISO] - s0, s1 - s0), "0.0") & ","
+			            & FORMAT(34 - 28 * ([Val] - v0) / rango, "0.0"), " ", Tiempo[SemanaISO], ASC)
+			VAR ultimo = MAXX(FILTER(t, Tiempo[SemanaISO] = s1), [Val])
+			RETURN
+			    IF(COUNTROWS(t) >= 2,
+			        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'>"
+			            & "<polyline points='" & puntos & "' fill='none' stroke='%231D5C73' stroke-width='2'/>"
+			            & "<circle cx='114' cy='" & FORMAT(34 - 28 * (ultimo - v0) / rango, "0.0") & "' r='3' fill='%23F2A900'/>"
+			            & "</svg>")
+		displayFolder: Imágenes
+		lineageTag: e2030088-8dab-5800-8eda-d3a0b6d97789
+		dataCategory: ImageUrl
+
+	measure 'Mapa de cobertura' =
+			VAR deps = DATATABLE("Dep", STRING, "Trazo", STRING, {{"AMAZONAS", "M101 199L95 199L91 187L85 182L80 174L78 174L74 167L75 163L80 156L74 148L77 143L77 136L76 133L74 132L76 128L76 124L79 116L78 114L83 108L83 105L85 97L88 97L88 100L90 99L90 95L96 86L100 85L101 97L105 103L104 108L107 110L108 115L106 128L100 136L101 141L100 145L103 147L102 149L104 153L103 155L101 155L101 166L104 168L104 171L108 173L109 172L111 173L112 173L113 175L117 176L119 180L118 183L115 181L113 187L111 189L112 192L107 191L106 189L103 191L102 191L102 197L101 199Z"}, {"ANCASH", "M114 244L120 257L129 262L131 264L130 268L127 265L125 269L125 273L122 276L123 279L124 278L126 280L128 289L125 290L126 295L121 296L118 303L114 303L111 308L107 308L107 303L105 304L105 302L102 303L104 299L106 298L103 296L102 296L101 301L101 303L98 304L93 297L90 291L88 281L84 276L84 271L80 266L81 264L78 263L79 261L77 260L76 257L78 256L80 251L89 246L88 245L91 238L96 235L97 231L105 231L112 243L114 244Z"}, {"APURIMAC", "M252 421L243 420L241 424L236 420L229 423L225 422L223 426L221 424L220 422L222 420L220 415L222 409L215 395L218 394L214 391L213 384L215 378L216 381L223 385L230 387L231 385L234 386L240 384L261 395L263 400L263 408L258 413L251 418L252 421Z"}, {"AREQUIPA", "M178 443L181 436L187 433L197 436L197 439L199 441L200 444L203 445L205 442L207 444L206 449L212 443L212 440L217 443L224 441L228 442L228 439L232 439L236 432L236 425L241 424L243 420L252 421L252 424L253 426L261 424L264 427L264 422L265 420L269 427L272 429L271 432L277 434L277 432L280 432L279 430L284 434L287 433L289 434L288 438L289 441L288 443L291 443L292 442L294 444L293 447L296 449L295 453L299 461L297 462L298 466L294 468L295 473L294 474L286 473L285 480L281 481L281 484L282 489L285 491L279 496L269 493L257 484L252 480L243 477L239 474L228 470L228 469L217 466L207 460L207 458L197 454L195 451L178 443Z"}, {"AYACUCHO", "M198 349L199 351L205 354L209 351L214 362L216 363L222 370L222 373L227 382L231 385L230 387L223 385L216 381L215 378L213 381L213 384L214 391L218 394L215 395L222 409L220 415L222 420L220 422L221 424L223 426L225 422L229 423L236 420L241 424L236 425L236 432L232 439L228 439L228 442L224 441L217 443L212 440L212 443L206 449L207 444L205 442L203 445L200 444L199 441L197 439L197 436L187 433L189 432L188 426L187 426L187 424L184 422L183 417L178 420L176 414L179 410L177 408L179 404L186 404L186 390L183 386L183 384L186 383L188 383L192 378L196 378L197 374L199 375L200 374L199 371L200 366L198 365L196 357L194 357L192 354L192 352L197 352L197 350L198 349Z"}, {"CAJAMARCA", "M57 201L57 197L63 194L62 192L58 191L53 183L54 180L59 178L58 176L60 173L59 172L54 171L57 168L55 164L55 158L58 158L55 148L60 142L66 143L67 140L69 140L69 137L71 133L74 132L76 133L77 143L74 148L80 156L77 160L74 167L76 170L91 187L95 199L102 214L95 220L92 220L91 219L88 222L84 218L84 215L77 216L77 213L73 212L69 214L66 219L64 214L56 210L59 206L57 201Z"}, {"CUSCO", "M252 421L251 418L258 413L263 408L263 400L261 395L240 384L234 386L228 384L222 373L222 370L216 363L214 362L209 351L214 351L220 355L220 352L226 348L224 343L220 339L219 334L224 331L223 329L227 324L236 323L237 321L238 325L242 326L244 325L248 328L250 328L256 324L258 325L256 333L253 336L254 338L254 339L256 340L255 343L258 344L257 346L262 347L262 351L266 353L266 356L263 357L263 359L265 361L266 364L272 367L278 365L282 370L288 372L290 380L292 381L298 375L303 376L311 379L310 384L306 389L301 392L301 397L298 398L297 402L299 404L299 405L294 413L293 418L290 421L292 423L294 424L293 430L295 439L291 443L288 443L289 441L288 438L289 434L287 433L284 434L279 430L280 432L277 432L275 435L271 432L272 429L269 427L265 420L264 422L264 427L261 424L253 426L252 424L252 421Z"}, {"HUANCAVELICA", "M178 405L177 403L175 404L172 403L173 402L170 402L167 399L164 399L167 385L165 383L160 386L157 385L160 381L159 376L162 375L162 369L165 367L163 365L163 363L168 362L172 358L174 358L174 356L178 351L178 345L188 346L190 344L195 345L198 348L197 352L192 352L192 354L194 357L196 357L198 365L200 366L199 371L200 374L199 375L197 374L196 378L192 378L188 383L186 383L183 384L183 386L186 390L186 404L179 404L178 405Z"}, {"HUANUCO", "M114 244L115 243L119 242L122 245L136 244L138 245L140 242L142 241L145 252L148 248L149 239L152 238L153 241L152 247L155 258L161 269L164 269L167 266L172 267L174 264L173 261L175 259L176 257L178 255L180 256L182 256L184 248L191 245L193 246L193 251L191 253L189 261L191 267L187 271L187 274L185 279L181 280L180 282L171 280L172 283L169 283L166 286L163 285L162 287L161 288L160 293L156 294L152 300L145 297L143 298L142 295L131 301L126 295L125 290L128 289L128 286L126 280L124 278L123 279L122 276L125 273L125 269L127 265L130 268L131 264L129 262L120 257L114 244Z"}, {"ICA", "M187 433L181 436L178 443L174 441L174 437L169 435L165 428L154 421L152 415L148 412L147 408L145 406L143 406L143 399L140 399L141 396L143 396L144 398L146 391L146 385L144 382L153 373L157 375L159 374L162 372L162 375L159 376L160 381L157 385L160 386L165 383L167 385L164 399L167 399L170 402L173 402L172 403L175 404L177 403L178 405L177 408L179 410L176 414L178 420L183 417L184 422L189 428L189 432L187 433Z"}, {"JUNIN", "M192 313L198 317L208 315L209 319L212 320L212 314L215 308L221 311L220 314L221 317L223 317L224 322L223 325L225 326L223 329L224 331L219 334L220 339L224 343L226 348L224 349L220 352L220 355L218 355L214 351L209 351L205 354L203 353L199 351L195 345L190 344L188 346L184 346L178 345L178 351L174 356L174 358L172 358L168 362L164 362L163 363L165 359L164 354L161 350L162 347L160 345L158 346L150 343L150 341L146 336L146 332L143 332L141 330L137 319L140 318L144 320L144 313L148 319L151 318L151 317L148 314L152 310L156 312L157 310L166 308L167 313L171 311L174 307L176 308L178 306L192 313Z"}, {"LA LIBERTAD", "M76 257L73 251L73 247L68 242L69 240L67 235L57 227L53 221L53 219L47 205L52 200L55 199L57 201L59 206L56 210L64 214L66 219L71 213L76 212L77 216L84 215L84 218L88 222L91 219L92 220L95 220L102 214L98 207L95 199L101 199L103 203L106 207L105 207L105 211L108 215L109 220L108 222L112 226L112 231L116 229L122 231L126 234L125 238L124 240L117 243L115 243L114 244L112 243L105 231L97 231L96 235L91 238L88 245L89 246L80 251L78 256L76 257Z"}, {"LAMBAYEQUE", "M20 182L28 170L34 168L38 164L39 158L40 157L42 161L46 164L45 167L48 167L49 170L52 169L60 173L58 176L59 178L54 180L53 183L55 187L58 191L62 192L63 194L57 197L57 201L53 199L47 205L47 204L40 197L38 193L20 182Z"}, {"LIMA", "M126 295L131 301L135 312L135 316L137 318L138 324L141 330L143 332L146 332L146 336L151 344L160 345L165 359L163 365L165 367L162 369L162 372L157 375L153 373L144 382L137 374L136 368L129 359L129 356L122 350L122 348L120 346L120 341L119 339L118 339L118 337L114 330L105 324L105 322L106 321L104 314L98 304L101 303L102 296L103 296L106 298L104 299L102 303L105 302L105 304L107 303L107 308L111 308L114 303L118 303L121 296L126 295Z"}, {"LORETO", "M209 216L203 211L194 208L190 215L194 223L190 227L183 231L180 228L176 228L173 234L172 233L168 234L165 237L167 242L160 242L159 243L158 243L156 248L153 250L152 238L154 236L153 232L156 231L156 228L155 227L152 228L148 221L149 216L145 212L145 209L151 203L150 195L156 194L160 197L166 194L164 182L166 177L164 172L159 176L150 174L148 177L145 176L140 170L136 172L130 172L128 164L116 160L110 160L107 155L106 156L103 155L103 150L102 149L103 147L100 145L101 141L100 136L106 128L108 115L107 110L104 108L105 103L101 97L100 85L133 73L150 60L163 43L169 26L174 27L172 20L173 15L169 11L165 4L162 4L162 2L171 3L175 0L182 5L184 6L185 4L187 9L196 13L198 18L201 23L201 27L211 31L212 34L219 35L223 43L221 47L222 49L224 50L231 50L233 53L234 58L232 63L235 67L238 66L238 68L241 69L248 67L255 71L259 69L264 66L266 67L272 61L273 63L275 62L280 64L283 68L287 66L288 67L290 65L293 62L295 64L297 63L298 65L303 67L304 70L308 70L309 71L312 71L312 73L314 72L316 75L320 76L320 78L302 108L308 110L312 108L314 109L323 120L323 122L321 124L317 122L317 124L313 119L309 118L309 119L307 118L304 120L303 118L302 119L299 120L295 125L287 125L281 127L280 127L276 129L272 128L269 129L262 134L254 138L246 145L244 144L240 148L240 151L238 156L238 162L232 168L229 175L233 184L231 188L222 191L216 196L214 204L217 209L212 211L210 211L211 214L209 216Z"}, {"MADRE DE DIOS", "M311 379L305 376L298 375L292 381L290 380L288 372L282 370L278 365L272 367L266 364L265 361L263 359L263 357L266 356L266 353L262 351L262 347L257 346L258 344L255 343L256 340L254 339L254 338L253 336L256 333L257 328L262 318L260 317L260 316L270 315L283 314L287 309L288 303L293 300L294 296L302 291L304 284L304 315L307 314L310 317L313 317L325 313L334 314L360 359L358 362L358 365L354 370L354 373L332 383L310 376L311 379Z"}, {"MOQUEGUA", "M289 512L283 508L284 506L282 499L279 496L285 491L282 489L281 484L281 481L285 480L286 473L294 474L295 473L294 468L298 466L297 462L299 461L298 459L302 460L304 459L307 460L310 461L312 469L311 470L317 477L322 478L322 480L318 486L315 487L316 483L313 482L309 483L309 490L307 493L302 495L301 500L297 504L296 508L294 508L289 512Z"}, {"PASCO", "M143 313L144 320L142 318L137 318L135 316L135 312L131 301L132 299L142 295L143 298L145 297L152 300L156 294L160 293L161 288L162 287L163 285L166 286L169 283L172 283L171 280L180 282L181 280L185 279L189 270L192 272L192 274L194 275L195 280L197 289L202 292L201 300L204 304L200 306L197 310L191 313L178 306L176 308L174 307L171 311L167 313L167 309L163 308L163 310L157 310L156 312L152 310L148 314L143 313Z"}, {"PIURA", "M60 142L55 148L58 158L55 158L55 164L57 168L54 171L52 169L49 170L48 167L45 167L46 164L42 161L40 157L39 158L38 164L34 168L28 170L20 182L7 174L5 171L5 168L7 165L11 167L12 166L14 161L10 155L4 149L6 145L8 144L7 142L0 134L3 121L8 117L11 119L20 121L24 116L25 120L28 120L25 125L27 128L33 123L35 122L44 128L48 127L52 129L55 138L59 142L60 142Z"}, {"PROV. CONST. DEL CALLAO", "M118 339L119 339L120 341L120 346L119 346L118 339Z"}, {"PUNO", "M353 471L353 466L355 468L353 471ZM332 496L329 497L321 492L318 486L322 480L322 478L317 477L311 470L312 469L310 461L306 459L300 460L295 453L296 449L293 447L294 444L292 442L295 439L293 430L294 424L292 423L290 421L293 418L294 413L299 405L299 404L297 402L298 398L301 397L301 392L306 389L310 384L310 376L332 383L354 373L355 380L350 392L348 393L351 396L353 396L351 399L351 401L353 403L355 408L351 408L350 411L351 413L346 417L346 418L344 418L343 421L344 423L340 425L340 429L342 433L346 437L343 441L343 444L342 443L341 446L329 437L328 439L325 439L323 442L329 451L326 450L325 448L321 451L321 453L325 456L327 453L328 456L331 458L337 459L338 461L336 464L336 465L338 464L340 466L343 467L349 465L351 467L349 467L350 471L348 473L350 478L345 480L339 489L340 490L334 493L332 496Z"}, {"SAN MARTIN", "M152 238L149 239L148 248L145 252L142 241L140 242L138 245L136 244L128 244L125 245L120 244L119 242L124 240L125 238L126 234L122 231L120 230L112 231L112 226L108 222L109 220L108 215L105 211L105 207L106 207L103 203L101 199L102 197L102 191L103 191L106 189L107 191L112 192L111 189L113 187L115 181L118 183L119 180L117 176L113 175L112 173L111 173L109 172L108 173L104 171L104 168L101 166L101 162L102 160L101 155L104 155L106 156L107 155L110 160L116 160L128 164L130 172L136 172L140 170L145 176L148 177L152 174L153 175L157 174L159 176L164 172L166 177L164 182L166 194L160 197L156 194L150 195L151 203L145 209L145 212L149 216L148 221L152 228L155 227L156 228L156 231L153 232L154 236L152 238Z"}, {"TACNA", "M332 496L337 499L337 503L331 507L328 507L329 516L323 524L311 527L297 517L293 513L291 513L289 512L290 510L294 508L296 508L297 504L301 500L302 495L307 493L309 490L309 483L313 482L316 483L315 487L318 486L321 492L329 497L332 496Z"}, {"TUMBES", "M24 116L20 121L11 119L8 117L10 114L14 110L15 107L21 104L23 100L27 99L29 97L31 98L34 111L29 114L26 114L24 116Z"}, {"UCAYALI", "M304 284L302 291L294 296L293 300L288 303L287 309L283 314L260 316L260 317L262 318L258 325L256 324L250 328L244 325L242 326L238 325L237 321L236 323L227 324L225 326L223 325L224 322L223 317L221 317L220 314L221 311L215 308L212 314L212 320L209 319L208 315L198 317L192 313L204 304L200 297L202 292L197 289L194 275L192 274L192 272L189 270L191 267L189 261L191 253L193 251L193 246L191 245L184 248L182 256L180 256L178 255L176 257L175 259L173 261L174 264L172 266L172 267L167 266L164 269L161 269L155 258L153 250L156 248L158 243L159 243L160 242L167 242L165 237L168 234L172 233L173 234L176 228L180 228L183 231L190 227L194 223L190 215L194 208L203 211L207 213L211 219L217 223L217 225L215 227L218 229L222 237L221 239L227 243L227 246L229 249L232 249L238 259L238 262L231 270L245 270L257 273L258 278L261 281L260 287L285 286L289 283L293 281L306 270L307 272L305 275L307 279L304 281L304 284Z"}})
+			VAR formas =
+			    CONCATENATEX(deps,
+			        VAR d = [Dep]
+			        VAR c = CALCULATE([Cobertura distrital], Ubicacion[Departamento] = d)
+			        VAR relleno =
+			            SWITCH(TRUE(), ISBLANK(c), "%23e4e7eb", c < 0.2, "%23dbe9f8", c < 0.4, "%23a9c9ee",
+			                c < 0.6, "%236fa4e0", c < 0.8, "%233a78c9", "%231d4f91")
+			        RETURN "<path d='" & [Trazo] & "' fill='" & relleno & "' stroke='%23ffffff' stroke-width='0.8'/>", "")
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 571'>"
+			        & formas & "<g font-family='Segoe UI' font-size='10' fill='%235f6670'><rect x='8' y='533' width='12' height='12' fill='%23dbe9f8'/><text x='24' y='543'>menos de 20 %25</text><rect x='126' y='533' width='12' height='12' fill='%23a9c9ee'/><text x='142' y='543'>20-40 %25</text><rect x='244' y='533' width='12' height='12' fill='%236fa4e0'/><text x='260' y='543'>40-60 %25</text><rect x='8' y='551' width='12' height='12' fill='%233a78c9'/><text x='24' y='561'>60-80 %25</text><rect x='126' y='551' width='12' height='12' fill='%231d4f91'/><text x='142' y='561'>80 %25 o más</text></g></svg>"
+		displayFolder: Imágenes
+		lineageTag: 43caab5d-499f-5107-a57a-abf768e5124e
+		dataCategory: ImageUrl
+
+	column Columna
+		dataType: string
+		isHidden
+		lineageTag: 2a1e27da-0fe1-506a-b79f-9544772178e3
+		summarizeBy: none
+		sourceColumn: Columna
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    T = #table(type table [Columna = text], {})
+				in
+				    T
+
+	annotation PBI_ResultType = Table
+

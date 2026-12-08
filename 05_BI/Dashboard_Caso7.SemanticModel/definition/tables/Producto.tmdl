@@ -1,0 +1,97 @@
+table Producto
+	lineageTag: 15949c7a-3d1f-5024-b63d-1bc49655d59a
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: 3cc41719-5c27-5f67-8441-f6fe7e86b0fc
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = User
+
+	column CodigoProducto
+		dataType: string
+		lineageTag: 1c832464-1782-568e-b1c8-65bb6edaaf24
+		summarizeBy: none
+		sourceColumn: CodigoProducto
+
+		annotation SummarizationSetBy = User
+
+	column NombreProducto
+		dataType: string
+		lineageTag: 54d11ee5-0968-5e18-9fdc-a8bfc39c1a4b
+		summarizeBy: none
+		sourceColumn: NombreProducto
+
+		annotation SummarizationSetBy = User
+
+	column Familia
+		dataType: string
+		lineageTag: 4695a670-69ea-54d9-88e9-ba4067ab01f9
+		summarizeBy: none
+		sourceColumn: Familia
+
+		annotation SummarizationSetBy = User
+
+	column Presentacion
+		dataType: string
+		lineageTag: 3930506e-3931-5bb6-ae93-702d91fc45a4
+		summarizeBy: none
+		sourceColumn: Presentacion
+
+		annotation SummarizationSetBy = User
+
+	column UnidadPrecio
+		dataType: string
+		lineageTag: 8f52dc3c-5f4e-584b-92ae-e40357dab4d7
+		summarizeBy: none
+		sourceColumn: UnidadPrecio
+
+		annotation SummarizationSetBy = User
+
+	column UnidadCapacidad
+		dataType: string
+		lineageTag: c021261e-255a-547c-88e4-632ee506dc7a
+		summarizeBy: none
+		sourceColumn: UnidadCapacidad
+
+		annotation SummarizationSetBy = User
+
+	column ProductoCorto = SWITCH([CodigoProducto], "G_PREMIUM", "Premium", "G_REGULAR", "Regular", "DIESEL", "Diésel", "GNV", "GNV", "GLP_G", "GLP granel", "GLP_E", "GLP envasado")
+		dataType: string
+		lineageTag: 6ba5ca92-6128-56c2-a03e-9a83c70d0b68
+		summarizeBy: none
+		sortByColumn: OrdenProducto
+
+		annotation SummarizationSetBy = User
+
+	column OrdenProducto = SWITCH([CodigoProducto], "G_PREMIUM", 1, "G_REGULAR", 2, "DIESEL", 3, "GNV", 4, "GLP_G", 5, "GLP_E", 6)
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3d615bff-8cd6-5ecb-b147-e0e089653d0f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	column ColorProducto = SWITCH([CodigoProducto], "G_PREMIUM", "#eb6834", "G_REGULAR", "#1baf7a", "DIESEL", "#2a78d6", "GNV", "#008300", "GLP_G", "#e87ba4", "GLP_E", "#eda100")
+		dataType: string
+		isHidden
+		lineageTag: 5886439a-75d8-5518-9a87-967b72964539
+		summarizeBy: none
+
+		annotation SummarizationSetBy = User
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimProducto"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"ProductoKey", "CodigoProducto", "NombreProducto", "Familia", "Presentacion", "UnidadPrecio", "UnidadCapacidad"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

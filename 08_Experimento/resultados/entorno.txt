@@ -1,0 +1,6 @@
+Fecha: 2026-12-07T23:25:46
+Commit evaluado: sin commit
+Equipo: Intel64 Family 6 Model 154 Stepping 4, GenuineIntel | 10 núcleos físicos, 12 lógicos | RAM 23.7 GB
+Sistema: Windows-10-10.0.26300-SP0
+Python 3.11.17 | pandas 3.0.6 | PySpark 4.2.0
+Motor: Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) 

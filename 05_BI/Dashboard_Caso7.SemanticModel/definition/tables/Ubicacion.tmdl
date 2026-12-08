@@ -1,0 +1,56 @@
+table Ubicacion
+	lineageTag: b42e74f8-08c7-5d98-8363-12dd0431d63c
+
+	column UbicacionKey
+		dataType: int64
+		isHidden
+		lineageTag: f6a7b3c4-a286-577e-aab6-75f9a5bd8a03
+		summarizeBy: none
+		sourceColumn: UbicacionKey
+
+		annotation SummarizationSetBy = User
+
+	column Macrorregion
+		dataType: string
+		lineageTag: 52d601d3-b1ac-5c11-b322-d12ad20cfac8
+		summarizeBy: none
+		sourceColumn: Macrorregion
+
+		annotation SummarizationSetBy = User
+
+	column Departamento
+		dataType: string
+		lineageTag: 39141a21-b6f5-5382-9d63-c1c0bb1246ca
+		summarizeBy: none
+		sourceColumn: Departamento
+
+		annotation SummarizationSetBy = User
+
+	column Provincia
+		dataType: string
+		lineageTag: 2cb40482-3204-5e0b-bf51-33088aec6d3f
+		summarizeBy: none
+		sourceColumn: Provincia
+
+		annotation SummarizationSetBy = User
+
+	column Distrito
+		dataType: string
+		lineageTag: 2afc7f39-0138-5dd0-8730-f3afc63aab6f
+		summarizeBy: none
+		sourceColumn: Distrito
+
+		annotation SummarizationSetBy = User
+
+	partition Ubicacion = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimUbicacion"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"UbicacionKey", "Macrorregion", "Departamento", "Provincia", "Distrito"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

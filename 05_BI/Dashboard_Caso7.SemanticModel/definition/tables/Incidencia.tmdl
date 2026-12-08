@@ -1,0 +1,47 @@
+table Incidencia
+	lineageTag: 01f0d8c7-a446-5f61-9bf3-9f84742234a3
+
+	column Fuente
+		dataType: string
+		lineageTag: c11c1e38-82d4-5125-b9f1-2acd92dbee00
+		summarizeBy: none
+		sourceColumn: Fuente
+
+		annotation SummarizationSetBy = User
+
+	column Regla
+		dataType: string
+		lineageTag: e076573f-b858-52bb-9345-4e0816c4b7a1
+		summarizeBy: none
+		sourceColumn: Regla
+
+		annotation SummarizationSetBy = User
+
+	column Descripcion
+		dataType: string
+		lineageTag: 28663d50-614e-5127-8ef3-09faec93591d
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+		annotation SummarizationSetBy = User
+
+	column Accion
+		dataType: string
+		lineageTag: a48f2032-6c6e-5024-a7f9-a90975b8e8c2
+		summarizeBy: none
+		sourceColumn: Accion
+
+		annotation SummarizationSetBy = User
+
+	partition Incidencia = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="etl", Item="Incidencia"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"Fuente", "Regla", "Descripcion", "Accion"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

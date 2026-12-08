@@ -1,0 +1,10 @@
+expression Servidor = "localhost" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 43a7880e-4430-510e-b596-41cd4b2a9e6a
+
+	annotation PBI_ResultType = Text
+
+expression BaseDatos = "DW_PreciosCombustibles" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 279adf76-e521-5b64-80f6-a6b38a81e44b
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,105 @@
+table Tiempo
+	lineageTag: a22850af-82b1-58cb-9ce1-a49a0c911a1a
+
+	column TiempoKey
+		dataType: int64
+		isHidden
+		lineageTag: cdfcbea2-1e55-557e-9bbf-914636471c89
+		summarizeBy: none
+		sourceColumn: TiempoKey
+
+		annotation SummarizationSetBy = User
+
+	column Fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ad4a253c-acb3-5dea-8888-e6a1eaa91451
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f7281a9-eeb1-5b4d-bf67-9ba89d159bc5
+		summarizeBy: none
+		sourceColumn: Anio
+
+		annotation SummarizationSetBy = User
+
+	column Mes
+		dataType: int64
+		isHidden
+		lineageTag: 4b661a62-3c31-5261-9192-05bbd8c372af
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+	column NombreMes
+		dataType: string
+		lineageTag: 547d02e4-3aa3-5d1d-b4ed-46c10eae8572
+		summarizeBy: none
+		sourceColumn: NombreMes
+		sortByColumn: Mes
+
+		annotation SummarizationSetBy = User
+
+	column AnioMes
+		dataType: string
+		lineageTag: 959a3382-2f8a-5de3-9f4f-24bfb9e5138d
+		summarizeBy: none
+		sourceColumn: AnioMes
+
+		annotation SummarizationSetBy = User
+
+	column SemanaISO
+		dataType: int64
+		formatString: 0
+		lineageTag: ed8958f5-26c6-53c1-863b-77513aff76a1
+		summarizeBy: none
+		sourceColumn: SemanaISO
+
+		annotation SummarizationSetBy = User
+
+	column DiaSemana
+		dataType: int64
+		isHidden
+		lineageTag: eab84723-aa2e-5285-aef0-48ddf6da8560
+		summarizeBy: none
+		sourceColumn: DiaSemana
+
+		annotation SummarizationSetBy = User
+
+	column NombreDia
+		dataType: string
+		lineageTag: 96eb23f7-9cc4-506f-8393-b05677b7a183
+		summarizeBy: none
+		sourceColumn: NombreDia
+		sortByColumn: DiaSemana
+
+		annotation SummarizationSetBy = User
+
+	column EsFinDeSemana
+		dataType: boolean
+		lineageTag: 6d3f6a48-92f8-5f43-a148-00fb6d8fe838
+		summarizeBy: none
+		sourceColumn: EsFinDeSemana
+
+		annotation SummarizationSetBy = User
+
+	partition Tiempo = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimTiempo"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"TiempoKey", "Fecha", "Anio", "Mes", "NombreMes", "AnioMes", "SemanaISO", "DiaSemana", "NombreDia", "EsFinDeSemana"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

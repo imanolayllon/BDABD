@@ -1,0 +1,99 @@
+======================================================================
+FUENTE 1: LISTA DE PRECIOS DE COMBUSTIBLES (OSINERGMIN)
+======================================================================
+Filas: 497,156   Columnas: 11
+Columnas: ['fecha_emision', 'fecha_corte', 'id', 'fe_eval', 'g_premium', 'g_regular', 'diesel', 'gnv', 'glp_g', 'glp_e', 'ANON_CO_LOCAL_VENTA']
+Periodo (fe_eval): 01/01/2026 al 28/02/2026  (59 días)
+Fechas con formato inválido: 0
+Locales distintos (ANON_CO_LOCAL_VENTA): 8,825
+Filas sin código de local: 0
+Filas duplicadas exactas (sin contar id): 0
+Duplicados de clave (mismo local y mismo día): 0
+
+Completitud y rangos por producto:
+producto    con precio    vacíos  % vacío no numér.   mínimo  mediana   máximo fuera rango atípicos IQR
+g_premium      221,512   275,644    55.4%         0     1.50    15.09    24.99           2        2,385
+g_regular      256,680   240,476    48.4%         0    10.00    13.99  2000.00           2        1,953
+diesel         277,094   220,062    44.3%         0     4.15    14.50  2500.00          12        3,138
+gnv             17,788   479,368    96.4%         0     1.49     1.78    14.29           1          556
+glp_g           98,799   398,357    80.1%         0     3.72     5.82    14.29           0        1,425
+glp_e          190,026   307,130    61.8%         0    28.50    48.00   300.00          48          676
+
+Filas sin ningún precio: 11866
+
+======================================================================
+FUENTE 2: REGISTRO DE HIDROCARBUROS (OSINERGMIN, act. 27/06/2024)
+======================================================================
+
+--- 12EESS con GLP y GNV_1.csv
+Filas: 206   Columnas: 28
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 0
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 15/02/2012 al 03/04/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 206}
+Columnas de tanque: 9   ejemplo de formato: ['C1:2000:GAS LICUADO DE PETROLEO', 'C1:4500:GAS LICUADO DE PETROLEO']
+
+--- 13EESS con GNV_1.csv
+Filas: 34   Columnas: 28
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 1
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 03/05/2010 al 26/04/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 34}
+Columnas de tanque: 10   ejemplo de formato: ['C1:14500:GASOHOL 95 PLUS', 'C1:8000:GASOHOL REGULAR']
+
+--- 14Estaciones de Servicio con Gasocentro de GLP_1.csv
+Filas: 1,350   Columnas: 32
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 92
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 03/12/2010 al 26/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 1318, '22/11/2024': 2, '07/07/2024': 2}
+Columnas de tanque: 15   ejemplo de formato: ['C1:1500:GASOHOL PREMIUM C2:3500:Diesel B5 S-50', 'C1:4500:Diesel B5 S-50 C2:4500:GASOHOL 95 PLUS']
+
+--- 15Gasocentros_1.csv
+Filas: 87   Columnas: 21
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 2
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 26/07/2006 al 03/05/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 87}
+Columnas de tanque: 3   ejemplo de formato: ['1:10000:GAS LICUADO DE PETROLEO', '1:3000:GAS LICUADO DE PETROLEO']
+
+--- 16Grifos Flotantes_1.csv
+Filas: 160   Columnas: 27
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 1   RUC de persona natural (empieza en 10): 28
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 18/03/2010 al 14/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 160}
+Columnas de tanque: 12   ejemplo de formato: ['C1:6886:Diesel B5 S-50', 'C1:4500:GASOLINA 84']
+
+--- 17Grifos Rurales con almacenamiento en Cilindros_1.csv
+Filas: 612   Columnas: 24
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 528
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 23/08/1999 al 15/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 607, '10/05/2025': 1, '12/11/2024': 1}
+Columnas de tanque: 9   ejemplo de formato: ['55:GASOHOL 84 PLUS', '110:SIN PRODUCTO']
+
+--- 18Grifos y Estaciones de Servicios_1.csv
+Filas: 3,429   Columnas: 26
+CODIGO OSINERGMIN duplicados: 0   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 0   RUC de persona natural (empieza en 10): 698
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 21/05/1997 al 26/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 3258, '04/06/2025': 4, '27/08/2024': 3}
+Columnas de tanque: 10   ejemplo de formato: ['C1:10000:DIESEL B5', 'C1:5000:Diesel B5 S-50']
+
+--- 25Locales de Venta de GLP_1.csv
+Filas: 5,794   Columnas: 19
+CODIGO OSINERGMIN duplicados: 1   vacíos: 0
+RUC vacíos: 0   RUC sin 11 dígitos: 8   RUC de persona natural (empieza en 10): 4572
+Vacíos en ubicación/tipo: {'DEPARTAMENTO': 0, 'PROVINCIA': 0, 'DISTRITO': 0, 'TIPO DE ESTABLECIMIENTO': 0}
+FEC. EMISION: 06/04/2011 al 20/06/2024   inválidas: 0
+TÉRMINO DE VIGENCIA (valores más comunes): {'INDEFINIDO': 5794}
+
+Total de establecimientos en las 8 categorías: 11,672

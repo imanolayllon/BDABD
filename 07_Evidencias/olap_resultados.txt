@@ -1,0 +1,125 @@
+Changed database context to 'DW_PreciosCombustibles'.
+CodigoProducto|Mes|Semana|Precios|PrecioPromedio
+--------------|---|------|-------|--------------
+G_PREMIUM|Enero|1|14715|15.14
+G_PREMIUM|Enero|2|26018|15.16
+G_PREMIUM|Enero|3|25936|15.12
+G_PREMIUM|Enero|4|25889|15.09
+G_PREMIUM|Enero|5|22357|15.09
+G_PREMIUM|Enero|Subtotal|114915|15.12
+G_PREMIUM|Febrero|5|3702|15.07
+G_PREMIUM|Febrero|6|25977|15.09
+G_PREMIUM|Febrero|7|26131|15.32
+G_PREMIUM|Febrero|8|26418|15.66
+G_PREMIUM|Febrero|9|22874|15.91
+G_PREMIUM|Febrero|Subtotal|105102|15.47
+G_PREMIUM|TOTAL|Subtotal|220017|15.29
+G_REGULAR|Enero|1|17104|14.03
+G_REGULAR|Enero|2|30068|14.03
+G_REGULAR|Enero|3|30009|14.01
+G_REGULAR|Enero|4|30092|13.98
+G_REGULAR|Enero|5|25936|13.98
+G_REGULAR|Enero|Subtotal|133209|14.00
+G_REGULAR|Febrero|5|4307|13.97
+G_REGULAR|Febrero|6|30227|13.97
+G_REGULAR|Febrero|7|30426|14.07
+G_REGULAR|Febrero|8|30455|14.23
+G_REGULAR|Febrero|9|26171|14.34
+G_REGULAR|Febrero|Subtotal|121586|14.14
+G_REGULAR|TOTAL|Subtotal|254795|14.07
+
+(26 rows affected)
+CodigoProducto|PerfilOferta|Precios|CV_Enero|CV_Febrero
+--------------|------------|-------|--------|----------
+G_PREMIUM|Líquidos y gas|92848|7.45|6.84
+G_PREMIUM|Solo líquidos|127169|7.35|6.94
+G_REGULAR|Líquidos y gas|94565|6.53|6.23
+G_REGULAR|Solo líquidos|160230|6.76|6.53
+DIESEL|Líquidos y gas|92245|6.73|6.60
+DIESEL|Solo líquidos|182070|6.34|6.41
+GNV|Líquidos y gas|14101|6.85|6.86
+GNV|Solo gas|3107|7.65|7.64
+GLP_G|Líquidos y gas|90578|11.87|11.14
+GLP_G|Solo gas|5520|10.74|10.33
+GLP_E|Solo gas|189355|8.18|8.20
+
+(11 rows affected)
+CodigoProducto|Enero|Febrero|LunesViernes|SabadoDomingo|Total
+--------------|-----|-------|------------|-------------|-----
+GNV|3.14|3.38|3.33|3.06|3.26
+GLP_G|1.83|3.73|2.84|2.47|2.73
+DIESEL|.78|1.24|1.19|.52|1.00
+G_REGULAR|.54|.94|.86|.41|.73
+G_PREMIUM|.34|1.04|.77|.45|.67
+GLP_E|.32|.34|.37|.22|.33
+
+(6 rows affected)
+Macrorregion|Departamento|Distritos|DistritosConOferta|Establecimientos|Cobertura
+------------|------------|---------|------------------|----------------|---------
+Centro|AYACUCHO|62|6|8|9.68
+Centro|HUANCAVELICA|40|7|11|17.50
+Centro|PASCO|25|8|21|32.00
+Centro|HUANUCO|53|21|83|39.62
+Centro|JUNIN|69|39|171|56.52
+Centro|ICA|33|27|123|81.82
+Centro|Subtotal|282|108|417|38.30
+Lima y Callao|PROV. CONST. DEL CALLAO|7|5|40|71.43
+Lima y Callao|LIMA|83|69|509|83.13
+Lima y Callao|Subtotal|90|74|549|82.22
+Norte|CAJAMARCA|98|9|33|9.18
+Norte|AMAZONAS|55|6|10|10.91
+Norte|ANCASH|60|15|68|25.00
+Norte|LA LIBERTAD|62|21|147|33.87
+Norte|TUMBES|9|4|10|44.44
+Norte|PIURA|47|23|80|48.94
+Norte|LAMBAYEQUE|36|22|109|61.11
+Norte|Subtotal|367|100|457|27.25
+Oriente|LORETO|41|1|2|2.44
+Oriente|MADRE DE DIOS|10|1|1|10.00
+Oriente|SAN MARTIN|74|11|36|14.86
+Oriente|UCAYALI|18|7|18|38.89
+Oriente|Subtotal|143|20|57|13.99
+Sur|PUNO|106|2|2|1.89
+Sur|CUSCO|99|5|6|5.05
+Sur|APURIMAC|27|2|2|7.41
+Sur|MOQUEGUA|11|2|7|18.18
+Sur|TACNA|14|3|27|21.43
+Sur|AREQUIPA|63|21|75|33.33
+Sur|Subtotal|320|35|119|10.94
+PERÚ|Subtotal|1202|337|1599|28.04
+
+(31 rows affected)
+GrupoTipo|Titular|Establecimientos|CapacidadGalones|Participacion
+---------|-------|----------------|----------------|-------------
+Estación con GLP|Persona jurídica|1250|12354006.46|27.78
+Estación con GLP|Persona natural|96|649266.70|1.46
+Estación con GLP|Todos|1346|13003273.16|29.24
+Estación con GNV|Persona jurídica|33|353735.00|.80
+Estación con GNV|Persona natural|1|4006.00|.01
+Estación con GNV|Todos|34|357741.00|.80
+Estación mixta (CL/GLP/GNV)|Persona jurídica|205|1953830.00|4.39
+Estación mixta (CL/GLP/GNV)|Todos|205|1953830.00|4.39
+Grifo / estación de servicio|Persona jurídica|2710|22297490.80|50.14
+Grifo / estación de servicio|Persona natural|702|4767614.16|10.72
+Grifo / estación de servicio|Todos|3412|27065104.96|60.87
+Grifo flotante|Persona jurídica|126|1436209.94|3.23
+Grifo flotante|Persona natural|24|136844.40|.31
+Grifo flotante|Todos|150|1573054.34|3.54
+Grifo rural|Persona jurídica|82|62003.00|.14
+Grifo rural|Persona natural|524|451341.00|1.02
+Grifo rural|Todos|606|513344.00|1.15
+Todos|Persona jurídica|4406|38457275.20|86.49
+Todos|Persona natural|1347|6009072.26|13.51
+Todos|Todos|5753|44466347.46|100.00
+
+(20 rows affected)
+CodigoProducto|Establecimientos|Cobertura_I6|Precios|CV_I3|TasaAtipicos_I5
+--------------|----------------|------------|-------|-----|---------------
+GNV|224|3.83|17787|7.00|3.26
+GLP_G|1599|28.04|98799|11.49|2.73
+G_PREMIUM|3984|62.48|221510|7.19|.67
+G_REGULAR|5661|81.95|256678|6.63|.73
+DIESEL|5753|82.45|277082|6.52|1.00
+GLP_E|7234|85.44|189978|8.19|.33
+
+(6 rows affected)

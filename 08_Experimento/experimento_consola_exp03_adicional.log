@@ -1,0 +1,55 @@
+Fecha: 2026-12-07T23:25:46
+Commit evaluado: sin commit
+Equipo: Intel64 Family 6 Model 154 Stepping 4, GenuineIntel | 10 núcleos físicos, 12 lógicos | RAM 23.7 GB
+Sistema: Windows-10-10.0.26300-SP0
+Python 3.11.17 | pandas 3.0.6 | PySpark 4.2.0
+Motor: Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) 
+
+EXP-03  Integrado: pandas (ruta del ETL) frente a Spark con el mismo cálculo
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-258 Integrado pandas           1 núcleo               rep 1: 9.274 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-259 Integrado pandas           1 núcleo               rep 2: 10.750 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-260 Integrado pandas           1 núcleo               rep 3: 11.443 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-261 Integrado pandas           1 núcleo               rep 4: 10.045 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-262 Integrado pandas           1 núcleo               rep 5: 10.079 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-263 Integrado pandas           1 núcleo               rep 1: 15.492 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-264 Integrado pandas           1 núcleo               rep 2: 18.202 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-265 Integrado pandas           1 núcleo               rep 3: 18.466 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-266 Integrado pandas           1 núcleo               rep 4: 17.355 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-267 Integrado pandas           1 núcleo               rep 5: 18.693 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-268 Integrado pandas           1 núcleo               rep 1: 31.385 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-269 Integrado pandas           1 núcleo               rep 2: 33.061 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-270 Integrado pandas           1 núcleo               rep 3: 36.190 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-271 Integrado pandas           1 núcleo               rep 4: 33.739 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-272 Integrado pandas           1 núcleo               rep 5: 33.704 s  OK
+
+Resumen guardado en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\08_Experimento\resultados\resumen.csv (30 escenarios)

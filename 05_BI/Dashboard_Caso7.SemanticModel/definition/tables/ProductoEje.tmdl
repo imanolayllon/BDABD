@@ -1,0 +1,28 @@
+table ProductoEje
+	lineageTag: 15d815ae-4237-5e77-8fa9-8489dfd98a33
+
+	column Producto
+		dataType: string
+		lineageTag: 7885cb87-247e-584a-809b-b74b0b5dc438
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Producto]
+		sortByColumn: Orden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Orden
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 4a9900eb-35a0-5a54-b8a6-b9483a179753
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Orden]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ProductoEje = calculated
+		mode: import
+		source = DATATABLE("Producto", STRING, "Orden", INTEGER, {{"Premium", 1}, {"Regular", 2}, {"Diésel", 3}, {"GNV", 4}, {"GLP granel", 5}, {"GLP envasado", 6}})
+

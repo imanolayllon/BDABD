@@ -1,0 +1,32 @@
+model Model
+	culture: es-PE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: es-PE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Servidor","BaseDatos","Tiempo","Producto","Local","Ubicacion","TipoEstablecimiento","Empresa","PrecioDiario","OfertaRegistrada","Incidencia","Ejecucion","EjecucionPipeline","VerificacionPipeline","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Tiempo
+ref table Producto
+ref table Local
+ref table Ubicacion
+ref table TipoEstablecimiento
+ref table Empresa
+ref table PrecioDiario
+ref table OfertaRegistrada
+ref table Incidencia
+ref table Ejecucion
+ref table EjecucionPipeline
+ref table VerificacionPipeline
+ref table ProductoEje
+ref table Medidas
+
+ref cultureInfo es-PE
+

@@ -1,0 +1,97 @@
+table OfertaRegistrada
+	lineageTag: 0ea5e6c9-8648-5c66-94b8-ed7a2f01c97c
+
+	column CodigoOsinergmin
+		dataType: string
+		isHidden
+		lineageTag: d6c41ed1-7cec-5e2a-9518-2276000be161
+		summarizeBy: none
+		sourceColumn: CodigoOsinergmin
+
+		annotation SummarizationSetBy = User
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: 143bdb88-6e2d-5fe7-a91d-c53030b7bc3c
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = User
+
+	column TiempoKey
+		dataType: int64
+		isHidden
+		lineageTag: fa8f8342-7a22-5959-aa23-a8482a0d0296
+		summarizeBy: none
+		sourceColumn: TiempoKey
+
+		annotation SummarizationSetBy = User
+
+	column UbicacionKey
+		dataType: int64
+		isHidden
+		lineageTag: b5a90e95-0238-5314-b623-4e06142fc667
+		summarizeBy: none
+		sourceColumn: UbicacionKey
+
+		annotation SummarizationSetBy = User
+
+	column TipoKey
+		dataType: int64
+		isHidden
+		lineageTag: 5fb10cb3-e93c-5fa1-958f-f55957667b05
+		summarizeBy: none
+		sourceColumn: TipoKey
+
+		annotation SummarizationSetBy = User
+
+	column EmpresaKey
+		dataType: int64
+		isHidden
+		lineageTag: 7a9a7959-26e1-51e7-b72f-59d9cd77876e
+		summarizeBy: none
+		sourceColumn: EmpresaKey
+
+		annotation SummarizationSetBy = User
+
+	column CapacidadRegistrada
+		dataType: double
+		isHidden
+		formatString: #,0.00
+		lineageTag: 1aabc3e2-8787-5874-9bf3-cda0cf2e17cd
+		summarizeBy: none
+		sourceColumn: CapacidadRegistrada
+
+		annotation SummarizationSetBy = User
+
+	column NumCompartimientos
+		dataType: int64
+		isHidden
+		lineageTag: 63146e12-c535-5f63-925b-8778b7411f58
+		summarizeBy: none
+		sourceColumn: NumCompartimientos
+
+		annotation SummarizationSetBy = User
+
+	column VigenciaIndefinida
+		dataType: boolean
+		isHidden
+		lineageTag: 6c2a8ee0-54cb-510a-a07d-1c0a2fbc47fc
+		summarizeBy: none
+		sourceColumn: VigenciaIndefinida
+
+		annotation SummarizationSetBy = User
+
+	partition OfertaRegistrada = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="FactOfertaRegistrada"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"CodigoOsinergmin", "ProductoKey", "TiempoKey", "UbicacionKey", "TipoKey", "EmpresaKey", "CapacidadRegistrada", "NumCompartimientos", "VigenciaIndefinida"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,59 @@
+1. CONCILIACIÓN FUENTE -> DW: PRECIOS (recalculado desde el CSV original)
+  OK   filas G_PREMIUM                                  fuente:    221,510   DW:    221,510
+         promedio G_PREMIUM: fuente 15.3187   DW 15.3187
+  OK   filas G_REGULAR                                  fuente:    256,678   DW:    256,678
+         promedio G_REGULAR: fuente 14.0962   DW 14.0962
+  OK   filas DIESEL                                     fuente:    277,082   DW:    277,082
+         promedio DIESEL: fuente 14.6927   DW 14.6927
+  OK   filas GNV                                        fuente:     17,787   DW:     17,787
+         promedio GNV: fuente 1.7958   DW 1.7959
+  OK   filas GLP_G                                      fuente:     98,799   DW:     98,799
+         promedio GLP_G: fuente 6.0231   DW 6.0231
+  OK   filas GLP_E                                      fuente:    189,978   DW:    189,978
+         promedio GLP_E: fuente 48.5151   DW 48.5151
+  OK   TOTAL FactPrecioDiario                           fuente:  1,061,834   DW:  1,061,834
+
+2. CONCILIACIÓN STAGING -> DW: REGISTRO DE HIDROCARBUROS
+  OK   filas FactOfertaRegistrada                       fuente:     24,455   DW:     24,455
+  OK   establecimientos                                 fuente:     11,663   DW:     11,663
+  OK   capacidad total (redondeada)                     fuente: 104,360,865   DW: 104,360,865
+
+3. INTEGRIDAD REFERENCIAL (filas de hechos sin dimensión: deben ser 0)
+  OK   FactPrecioDiario -> DimTiempo                    fuente:          0   DW:          0
+  OK   FactPrecioDiario -> DimLocal                     fuente:          0   DW:          0
+  OK   FactPrecioDiario -> DimProducto                  fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimUbicacion             fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimEmpresa               fuente:          0   DW:          0
+  OK   FactOfertaRegistrada -> DimTipoEstablecimiento   fuente:          0   DW:          0
+
+4. TRAZABILIDAD: fila id = 16 del CSV de precios
+fecha_emision fecha_corte id  fe_eval g_premium g_regular diesel  gnv glp_g glp_e ANON_CO_LOCAL_VENTA
+     20260301    20260301 16 20260111     17.29     15.19    NaN 1.75  5.99   NaN          28af0d1278
+ IdOrigen      Fecha CodigoLocalAnon CodigoProducto  Precio  EsAtipico
+       16 2026-01-11      28af0d1278      G_REGULAR   15.19      False
+       16 2026-01-11      28af0d1278            GNV    1.75      False
+       16 2026-01-11      28af0d1278          GLP_G    5.99      False
+       16 2026-01-11      28af0d1278      G_PREMIUM   17.29      False
+
+5. FILAS POR TABLA E INCIDENCIAS DE LA ÚLTIMA EJECUCIÓN
+                    Tabla   Filas
+            dw.DimEmpresa    9715
+              dw.DimLocal    8612
+           dw.DimProducto       6
+             dw.DimTiempo   10957
+dw.DimTipoEstablecimiento      12
+          dw.DimUbicacion    1202
+  dw.FactOfertaRegistrada   24455
+      dw.FactPrecioDiario 1061834
+            etl.Ejecucion       1
+           etl.Incidencia   11136
+
+  Fuente Regla   Accion  Registros
+ PRECIOS RC-03 EXCLUIDO         65
+ PRECIOS RC-05  MARCADO      10046
+REGISTRO RC-06 EXCLUIDO          1
+REGISTRO RC-07  MARCADO          9
+REGISTRO RC-09 EXCLUIDO        955
+REGISTRO RC-10 EXCLUIDO         60
+
+RESULTADO: CONFORME

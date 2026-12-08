@@ -1,0 +1,294 @@
+Fecha: 2026-12-07T23:03:01
+Commit evaluado: sin commit
+Equipo: Intel64 Family 6 Model 154 Stepping 4, GenuineIntel | 10 núcleos físicos, 12 lógicos | RAM 23.7 GB
+Sistema: Windows-10-10.0.26300-SP0
+Python 3.11.17 | pandas 3.0.6 | PySpark 4.2.0
+Motor: Microsoft SQL Server 2025 (RTM) - 17.0.1000.7 (X64) 
+  Réplica sintética creada: C:\Users\Imanol\AppData\Local\Temp\caso7_escala\precios_x2.csv (62 MB)
+  Réplica sintética creada: C:\Users\Imanol\AppData\Local\Temp\caso7_escala\precios_x4.csv (127 MB)
+
+EXP-01  BI: latencia de consultas en SQL Server por configuración de índices
+  RUN-000 BI consulta DW             C1 B-tree actual       rep 0: 0.878 s  OK
+  RUN-001 BI consulta DW             C1 B-tree actual       rep 0: 0.281 s  OK
+  RUN-002 BI consulta DW             C1 B-tree actual       rep 0: 0.602 s  OK
+  RUN-003 BI consulta DW             C1 B-tree actual       rep 0: 0.211 s  OK
+  RUN-004 BI consulta DW             C1 B-tree actual       rep 0: 0.059 s  OK
+  RUN-005 BI consulta DW             C1 B-tree actual       rep 0: 0.233 s  OK
+  RUN-006 BI consulta DW             C1 B-tree actual       rep 0: 2.180 s  OK
+  RUN-007 BI consulta DW             C1 B-tree actual       rep 1: 0.775 s  OK
+  RUN-008 BI consulta DW             C1 B-tree actual       rep 1: 0.478 s  OK
+  RUN-009 BI consulta DW             C1 B-tree actual       rep 1: 0.426 s  OK
+  RUN-010 BI consulta DW             C1 B-tree actual       rep 1: 0.189 s  OK
+  RUN-011 BI consulta DW             C1 B-tree actual       rep 1: 0.023 s  OK
+  RUN-012 BI consulta DW             C1 B-tree actual       rep 1: 0.043 s  OK
+  RUN-013 BI consulta DW             C1 B-tree actual       rep 1: 1.781 s  OK
+  RUN-014 BI consulta DW             C1 B-tree actual       rep 2: 0.811 s  OK
+  RUN-015 BI consulta DW             C1 B-tree actual       rep 2: 0.240 s  OK
+  RUN-016 BI consulta DW             C1 B-tree actual       rep 2: 0.448 s  OK
+  RUN-017 BI consulta DW             C1 B-tree actual       rep 2: 0.202 s  OK
+  RUN-018 BI consulta DW             C1 B-tree actual       rep 2: 0.024 s  OK
+  RUN-019 BI consulta DW             C1 B-tree actual       rep 2: 0.035 s  OK
+  RUN-020 BI consulta DW             C1 B-tree actual       rep 2: 1.907 s  OK
+  RUN-021 BI consulta DW             C1 B-tree actual       rep 3: 0.811 s  OK
+  RUN-022 BI consulta DW             C1 B-tree actual       rep 3: 0.272 s  OK
+  RUN-023 BI consulta DW             C1 B-tree actual       rep 3: 0.479 s  OK
+  RUN-024 BI consulta DW             C1 B-tree actual       rep 3: 0.207 s  OK
+  RUN-025 BI consulta DW             C1 B-tree actual       rep 3: 0.027 s  OK
+  RUN-026 BI consulta DW             C1 B-tree actual       rep 3: 0.046 s  OK
+  RUN-027 BI consulta DW             C1 B-tree actual       rep 3: 1.661 s  OK
+  RUN-028 BI consulta DW             C1 B-tree actual       rep 4: 0.313 s  OK
+  RUN-029 BI consulta DW             C1 B-tree actual       rep 4: 0.241 s  OK
+  RUN-030 BI consulta DW             C1 B-tree actual       rep 4: 0.159 s  OK
+  RUN-031 BI consulta DW             C1 B-tree actual       rep 4: 0.054 s  OK
+  RUN-032 BI consulta DW             C1 B-tree actual       rep 4: 0.020 s  OK
+  RUN-033 BI consulta DW             C1 B-tree actual       rep 4: 0.035 s  OK
+  RUN-034 BI consulta DW             C1 B-tree actual       rep 4: 1.746 s  OK
+  RUN-035 BI consulta DW             C1 B-tree actual       rep 5: 0.375 s  OK
+  RUN-036 BI consulta DW             C1 B-tree actual       rep 5: 0.263 s  OK
+  RUN-037 BI consulta DW             C1 B-tree actual       rep 5: 0.164 s  OK
+  RUN-038 BI consulta DW             C1 B-tree actual       rep 5: 0.063 s  OK
+  RUN-039 BI consulta DW             C1 B-tree actual       rep 5: 0.033 s  OK
+  RUN-040 BI consulta DW             C1 B-tree actual       rep 5: 0.040 s  OK
+  RUN-041 BI consulta DW             C1 B-tree actual       rep 5: 1.664 s  OK
+  RUN-042 BI consulta DW             C1 B-tree actual       rep 6: 0.286 s  OK
+  RUN-043 BI consulta DW             C1 B-tree actual       rep 6: 0.226 s  OK
+  RUN-044 BI consulta DW             C1 B-tree actual       rep 6: 0.144 s  OK
+  RUN-045 BI consulta DW             C1 B-tree actual       rep 6: 0.051 s  OK
+  RUN-046 BI consulta DW             C1 B-tree actual       rep 6: 0.017 s  OK
+  RUN-047 BI consulta DW             C1 B-tree actual       rep 6: 0.034 s  OK
+  RUN-048 BI consulta DW             C1 B-tree actual       rep 6: 1.694 s  OK
+  RUN-049 BI consulta DW             C1 B-tree actual       rep 7: 0.332 s  OK
+  RUN-050 BI consulta DW             C1 B-tree actual       rep 7: 0.242 s  OK
+  RUN-051 BI consulta DW             C1 B-tree actual       rep 7: 0.160 s  OK
+  RUN-052 BI consulta DW             C1 B-tree actual       rep 7: 0.050 s  OK
+  RUN-053 BI consulta DW             C1 B-tree actual       rep 7: 0.015 s  OK
+  RUN-054 BI consulta DW             C1 B-tree actual       rep 7: 0.034 s  OK
+  RUN-055 BI consulta DW             C1 B-tree actual       rep 7: 1.680 s  OK
+  RUN-056 BI consulta DW             C1 B-tree actual       rep 8: 0.336 s  OK
+  RUN-057 BI consulta DW             C1 B-tree actual       rep 8: 0.255 s  OK
+  RUN-058 BI consulta DW             C1 B-tree actual       rep 8: 0.150 s  OK
+  RUN-059 BI consulta DW             C1 B-tree actual       rep 8: 0.051 s  OK
+  RUN-060 BI consulta DW             C1 B-tree actual       rep 8: 0.021 s  OK
+  RUN-061 BI consulta DW             C1 B-tree actual       rep 8: 0.036 s  OK
+  RUN-062 BI consulta DW             C1 B-tree actual       rep 8: 1.767 s  OK
+  RUN-063 BI consulta DW             C1 B-tree actual       rep 9: 0.315 s  OK
+  RUN-064 BI consulta DW             C1 B-tree actual       rep 9: 0.266 s  OK
+  RUN-065 BI consulta DW             C1 B-tree actual       rep 9: 0.144 s  OK
+  RUN-066 BI consulta DW             C1 B-tree actual       rep 9: 0.054 s  OK
+  RUN-067 BI consulta DW             C1 B-tree actual       rep 9: 0.019 s  OK
+  RUN-068 BI consulta DW             C1 B-tree actual       rep 9: 0.034 s  OK
+  RUN-069 BI consulta DW             C1 B-tree actual       rep 9: 1.717 s  OK
+  RUN-070 BI consulta DW             C1 B-tree actual       rep 10: 0.310 s  OK
+  RUN-071 BI consulta DW             C1 B-tree actual       rep 10: 0.251 s  OK
+  RUN-072 BI consulta DW             C1 B-tree actual       rep 10: 0.163 s  OK
+  RUN-073 BI consulta DW             C1 B-tree actual       rep 10: 0.058 s  OK
+  RUN-074 BI consulta DW             C1 B-tree actual       rep 10: 0.018 s  OK
+  RUN-075 BI consulta DW             C1 B-tree actual       rep 10: 0.038 s  OK
+  RUN-076 BI consulta DW             C1 B-tree actual       rep 10: 1.889 s  OK
+  RUN-077 BI consulta DW             C2 sin indice          rep 0: 1.122 s  OK
+  RUN-078 BI consulta DW             C2 sin indice          rep 0: 0.379 s  OK
+  RUN-079 BI consulta DW             C2 sin indice          rep 0: 0.434 s  OK
+  RUN-080 BI consulta DW             C2 sin indice          rep 0: 0.194 s  OK
+  RUN-081 BI consulta DW             C2 sin indice          rep 0: 0.072 s  OK
+  RUN-082 BI consulta DW             C2 sin indice          rep 0: 0.225 s  OK
+  RUN-083 BI consulta DW             C2 sin indice          rep 0: 1.970 s  OK
+  RUN-084 BI consulta DW             C2 sin indice          rep 1: 0.317 s  OK
+  RUN-085 BI consulta DW             C2 sin indice          rep 1: 0.235 s  OK
+  RUN-086 BI consulta DW             C2 sin indice          rep 1: 0.160 s  OK
+  RUN-087 BI consulta DW             C2 sin indice          rep 1: 0.059 s  OK
+  RUN-088 BI consulta DW             C2 sin indice          rep 1: 0.019 s  OK
+  RUN-089 BI consulta DW             C2 sin indice          rep 1: 0.037 s  OK
+  RUN-090 BI consulta DW             C2 sin indice          rep 1: 3.939 s  OK
+  RUN-091 BI consulta DW             C2 sin indice          rep 2: 7.316 s  OK
+  RUN-092 BI consulta DW             C2 sin indice          rep 2: 0.260 s  OK
+  RUN-093 BI consulta DW             C2 sin indice          rep 2: 0.156 s  OK
+  RUN-094 BI consulta DW             C2 sin indice          rep 2: 0.059 s  OK
+  RUN-095 BI consulta DW             C2 sin indice          rep 2: 0.031 s  OK
+  RUN-096 BI consulta DW             C2 sin indice          rep 2: 0.045 s  OK
+  RUN-097 BI consulta DW             C2 sin indice          rep 2: 1.687 s  OK
+  RUN-098 BI consulta DW             C2 sin indice          rep 3: 0.329 s  OK
+  RUN-099 BI consulta DW             C2 sin indice          rep 3: 0.277 s  OK
+  RUN-100 BI consulta DW             C2 sin indice          rep 3: 0.163 s  OK
+  RUN-101 BI consulta DW             C2 sin indice          rep 3: 0.060 s  OK
+  RUN-102 BI consulta DW             C2 sin indice          rep 3: 0.023 s  OK
+  RUN-103 BI consulta DW             C2 sin indice          rep 3: 0.037 s  OK
+  RUN-104 BI consulta DW             C2 sin indice          rep 3: 1.776 s  OK
+  RUN-105 BI consulta DW             C2 sin indice          rep 4: 0.337 s  OK
+  RUN-106 BI consulta DW             C2 sin indice          rep 4: 0.245 s  OK
+  RUN-107 BI consulta DW             C2 sin indice          rep 4: 0.158 s  OK
+  RUN-108 BI consulta DW             C2 sin indice          rep 4: 0.071 s  OK
+  RUN-109 BI consulta DW             C2 sin indice          rep 4: 0.020 s  OK
+  RUN-110 BI consulta DW             C2 sin indice          rep 4: 0.034 s  OK
+  RUN-111 BI consulta DW             C2 sin indice          rep 4: 1.808 s  OK
+  RUN-112 BI consulta DW             C2 sin indice          rep 5: 0.317 s  OK
+  RUN-113 BI consulta DW             C2 sin indice          rep 5: 0.232 s  OK
+  RUN-114 BI consulta DW             C2 sin indice          rep 5: 0.142 s  OK
+  RUN-115 BI consulta DW             C2 sin indice          rep 5: 0.077 s  OK
+  RUN-116 BI consulta DW             C2 sin indice          rep 5: 0.022 s  OK
+  RUN-117 BI consulta DW             C2 sin indice          rep 5: 0.034 s  OK
+  RUN-118 BI consulta DW             C2 sin indice          rep 5: 1.818 s  OK
+  RUN-119 BI consulta DW             C2 sin indice          rep 6: 0.345 s  OK
+  RUN-120 BI consulta DW             C2 sin indice          rep 6: 0.245 s  OK
+  RUN-121 BI consulta DW             C2 sin indice          rep 6: 0.163 s  OK
+  RUN-122 BI consulta DW             C2 sin indice          rep 6: 0.061 s  OK
+  RUN-123 BI consulta DW             C2 sin indice          rep 6: 0.027 s  OK
+  RUN-124 BI consulta DW             C2 sin indice          rep 6: 0.037 s  OK
+  RUN-125 BI consulta DW             C2 sin indice          rep 6: 1.731 s  OK
+  RUN-126 BI consulta DW             C2 sin indice          rep 7: 0.268 s  OK
+  RUN-127 BI consulta DW             C2 sin indice          rep 7: 0.206 s  OK
+  RUN-128 BI consulta DW             C2 sin indice          rep 7: 0.167 s  OK
+  RUN-129 BI consulta DW             C2 sin indice          rep 7: 0.058 s  OK
+  RUN-130 BI consulta DW             C2 sin indice          rep 7: 0.023 s  OK
+  RUN-131 BI consulta DW             C2 sin indice          rep 7: 0.036 s  OK
+  RUN-132 BI consulta DW             C2 sin indice          rep 7: 1.672 s  OK
+  RUN-133 BI consulta DW             C2 sin indice          rep 8: 0.288 s  OK
+  RUN-134 BI consulta DW             C2 sin indice          rep 8: 0.214 s  OK
+  RUN-135 BI consulta DW             C2 sin indice          rep 8: 0.134 s  OK
+  RUN-136 BI consulta DW             C2 sin indice          rep 8: 0.051 s  OK
+  RUN-137 BI consulta DW             C2 sin indice          rep 8: 0.018 s  OK
+  RUN-138 BI consulta DW             C2 sin indice          rep 8: 0.028 s  OK
+  RUN-139 BI consulta DW             C2 sin indice          rep 8: 1.723 s  OK
+  RUN-140 BI consulta DW             C2 sin indice          rep 9: 0.336 s  OK
+  RUN-141 BI consulta DW             C2 sin indice          rep 9: 0.227 s  OK
+  RUN-142 BI consulta DW             C2 sin indice          rep 9: 0.145 s  OK
+  RUN-143 BI consulta DW             C2 sin indice          rep 9: 0.072 s  OK
+  RUN-144 BI consulta DW             C2 sin indice          rep 9: 0.024 s  OK
+  RUN-145 BI consulta DW             C2 sin indice          rep 9: 0.037 s  OK
+  RUN-146 BI consulta DW             C2 sin indice          rep 9: 1.737 s  OK
+  RUN-147 BI consulta DW             C2 sin indice          rep 10: 0.314 s  OK
+  RUN-148 BI consulta DW             C2 sin indice          rep 10: 0.218 s  OK
+  RUN-149 BI consulta DW             C2 sin indice          rep 10: 0.130 s  OK
+  RUN-150 BI consulta DW             C2 sin indice          rep 10: 0.051 s  OK
+  RUN-151 BI consulta DW             C2 sin indice          rep 10: 0.017 s  OK
+  RUN-152 BI consulta DW             C2 sin indice          rep 10: 0.027 s  OK
+  RUN-153 BI consulta DW             C2 sin indice          rep 10: 1.602 s  OK
+  RUN-154 BI consulta DW             C3 columnstore         rep 0: 0.720 s  OK
+  RUN-155 BI consulta DW             C3 columnstore         rep 0: 0.089 s  OK
+  RUN-156 BI consulta DW             C3 columnstore         rep 0: 0.332 s  OK
+  RUN-157 BI consulta DW             C3 columnstore         rep 0: 0.094 s  OK
+  RUN-158 BI consulta DW             C3 columnstore         rep 0: 0.061 s  OK
+  RUN-159 BI consulta DW             C3 columnstore         rep 0: 0.429 s  OK
+  RUN-160 BI consulta DW             C3 columnstore         rep 0: 0.531 s  OK
+  RUN-161 BI consulta DW             C3 columnstore         rep 1: 0.758 s  OK
+  RUN-162 BI consulta DW             C3 columnstore         rep 1: 0.057 s  OK
+  RUN-163 BI consulta DW             C3 columnstore         rep 1: 0.212 s  OK
+  RUN-164 BI consulta DW             C3 columnstore         rep 1: 0.073 s  OK
+  RUN-165 BI consulta DW             C3 columnstore         rep 1: 0.022 s  OK
+  RUN-166 BI consulta DW             C3 columnstore         rep 1: 0.038 s  OK
+  RUN-167 BI consulta DW             C3 columnstore         rep 1: 0.507 s  OK
+  RUN-168 BI consulta DW             C3 columnstore         rep 2: 0.801 s  OK
+  RUN-169 BI consulta DW             C3 columnstore         rep 2: 0.070 s  OK
+  RUN-170 BI consulta DW             C3 columnstore         rep 2: 0.254 s  OK
+  RUN-171 BI consulta DW             C3 columnstore         rep 2: 0.068 s  OK
+  RUN-172 BI consulta DW             C3 columnstore         rep 2: 0.024 s  OK
+  RUN-173 BI consulta DW             C3 columnstore         rep 2: 0.038 s  OK
+  RUN-174 BI consulta DW             C3 columnstore         rep 2: 0.490 s  OK
+  RUN-175 BI consulta DW             C3 columnstore         rep 3: 0.783 s  OK
+  RUN-176 BI consulta DW             C3 columnstore         rep 3: 0.069 s  OK
+  RUN-177 BI consulta DW             C3 columnstore         rep 3: 0.260 s  OK
+  RUN-178 BI consulta DW             C3 columnstore         rep 3: 0.074 s  OK
+  RUN-179 BI consulta DW             C3 columnstore         rep 3: 0.027 s  OK
+  RUN-180 BI consulta DW             C3 columnstore         rep 3: 0.039 s  OK
+  RUN-181 BI consulta DW             C3 columnstore         rep 3: 0.475 s  OK
+  RUN-182 BI consulta DW             C3 columnstore         rep 4: 0.694 s  OK
+  RUN-183 BI consulta DW             C3 columnstore         rep 4: 0.084 s  OK
+  RUN-184 BI consulta DW             C3 columnstore         rep 4: 0.199 s  OK
+  RUN-185 BI consulta DW             C3 columnstore         rep 4: 0.062 s  OK
+  RUN-186 BI consulta DW             C3 columnstore         rep 4: 0.021 s  OK
+  RUN-187 BI consulta DW             C3 columnstore         rep 4: 0.033 s  OK
+  RUN-188 BI consulta DW             C3 columnstore         rep 4: 0.431 s  OK
+  RUN-189 BI consulta DW             C3 columnstore         rep 5: 0.705 s  OK
+  RUN-190 BI consulta DW             C3 columnstore         rep 5: 0.065 s  OK
+  RUN-191 BI consulta DW             C3 columnstore         rep 5: 0.256 s  OK
+  RUN-192 BI consulta DW             C3 columnstore         rep 5: 0.063 s  OK
+  RUN-193 BI consulta DW             C3 columnstore         rep 5: 0.023 s  OK
+  RUN-194 BI consulta DW             C3 columnstore         rep 5: 0.035 s  OK
+  RUN-195 BI consulta DW             C3 columnstore         rep 5: 0.457 s  OK
+  RUN-196 BI consulta DW             C3 columnstore         rep 6: 0.742 s  OK
+  RUN-197 BI consulta DW             C3 columnstore         rep 6: 0.069 s  OK
+  RUN-198 BI consulta DW             C3 columnstore         rep 6: 0.251 s  OK
+  RUN-199 BI consulta DW             C3 columnstore         rep 6: 0.074 s  OK
+  RUN-200 BI consulta DW             C3 columnstore         rep 6: 0.023 s  OK
+  RUN-201 BI consulta DW             C3 columnstore         rep 6: 0.036 s  OK
+  RUN-202 BI consulta DW             C3 columnstore         rep 6: 0.454 s  OK
+  RUN-203 BI consulta DW             C3 columnstore         rep 7: 0.745 s  OK
+  RUN-204 BI consulta DW             C3 columnstore         rep 7: 0.056 s  OK
+  RUN-205 BI consulta DW             C3 columnstore         rep 7: 0.236 s  OK
+  RUN-206 BI consulta DW             C3 columnstore         rep 7: 0.067 s  OK
+  RUN-207 BI consulta DW             C3 columnstore         rep 7: 0.021 s  OK
+  RUN-208 BI consulta DW             C3 columnstore         rep 7: 0.042 s  OK
+  RUN-209 BI consulta DW             C3 columnstore         rep 7: 0.448 s  OK
+  RUN-210 BI consulta DW             C3 columnstore         rep 8: 0.706 s  OK
+  RUN-211 BI consulta DW             C3 columnstore         rep 8: 0.050 s  OK
+  RUN-212 BI consulta DW             C3 columnstore         rep 8: 0.213 s  OK
+  RUN-213 BI consulta DW             C3 columnstore         rep 8: 0.063 s  OK
+  RUN-214 BI consulta DW             C3 columnstore         rep 8: 0.017 s  OK
+  RUN-215 BI consulta DW             C3 columnstore         rep 8: 0.032 s  OK
+  RUN-216 BI consulta DW             C3 columnstore         rep 8: 0.420 s  OK
+  RUN-217 BI consulta DW             C3 columnstore         rep 9: 0.765 s  OK
+  RUN-218 BI consulta DW             C3 columnstore         rep 9: 0.068 s  OK
+  RUN-219 BI consulta DW             C3 columnstore         rep 9: 0.262 s  OK
+  RUN-220 BI consulta DW             C3 columnstore         rep 9: 0.067 s  OK
+  RUN-221 BI consulta DW             C3 columnstore         rep 9: 0.022 s  OK
+  RUN-222 BI consulta DW             C3 columnstore         rep 9: 0.036 s  OK
+  RUN-223 BI consulta DW             C3 columnstore         rep 9: 0.498 s  OK
+  RUN-224 BI consulta DW             C3 columnstore         rep 10: 0.776 s  OK
+  RUN-225 BI consulta DW             C3 columnstore         rep 10: 0.064 s  OK
+  RUN-226 BI consulta DW             C3 columnstore         rep 10: 0.252 s  OK
+  RUN-227 BI consulta DW             C3 columnstore         rep 10: 0.068 s  OK
+  RUN-228 BI consulta DW             C3 columnstore         rep 10: 0.023 s  OK
+  RUN-229 BI consulta DW             C3 columnstore         rep 10: 0.037 s  OK
+  RUN-230 BI consulta DW             C3 columnstore         rep 10: 0.453 s  OK
+  Índices restaurados: IX_FPD_Producto_Tiempo presente, sin columnstore.
+
+EXP-02  Big Data: escalabilidad de Spark (volumen y núcleos)
+  RUN-231 Big Data Spark             local[*]               rep 1: 23.862 s  OK
+  RUN-232 Big Data Spark             local[*]               rep 2: 24.339 s  OK
+  RUN-233 Big Data Spark             local[*]               rep 3: 26.331 s  OK
+  RUN-234 Big Data Spark             local[*]               rep 1: 30.858 s  OK
+  RUN-235 Big Data Spark             local[*]               rep 2: 25.738 s  OK
+  RUN-236 Big Data Spark             local[*]               rep 3: 29.445 s  OK
+  RUN-237 Big Data Spark             local[*]               rep 1: 31.108 s  OK
+  RUN-238 Big Data Spark             local[*]               rep 2: 36.804 s  OK
+  RUN-239 Big Data Spark             local[*]               rep 3: 36.280 s  OK
+  RUN-240 Big Data Spark             local[1]               rep 1: 100.851 s  OK
+  RUN-241 Big Data Spark             local[1]               rep 2: 92.761 s  OK
+  RUN-242 Big Data Spark             local[1]               rep 3: 73.901 s  OK
+  RUN-243 Big Data Spark             local[2]               rep 1: 56.180 s  OK
+  RUN-244 Big Data Spark             local[2]               rep 2: 61.225 s  OK
+  RUN-245 Big Data Spark             local[2]               rep 3: 56.390 s  OK
+  RUN-246 Big Data Spark             local[4]               rep 1: 42.458 s  OK
+  RUN-247 Big Data Spark             local[4]               rep 2: 45.689 s  OK
+  RUN-248 Big Data Spark             local[4]               rep 3: 44.096 s  OK
+
+EXP-03  Integrado: pandas (ruta del ETL) frente a Spark con el mismo cálculo
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-249 Integrado pandas           1 núcleo               rep 1: 9.991 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-250 Integrado pandas           1 núcleo               rep 2: 10.517 s  OK
+Filas después del despivoteo (6 por fila original): 2,982,936
+Filas con precio informado: 1,061,899
+  RUN-251 Integrado pandas           1 núcleo               rep 3: 9.420 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-252 Integrado pandas           1 núcleo               rep 1: 18.538 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-253 Integrado pandas           1 núcleo               rep 2: 18.603 s  OK
+Filas después del despivoteo (6 por fila original): 5,965,872
+Filas con precio informado: 2,123,798
+  RUN-254 Integrado pandas           1 núcleo               rep 3: 19.249 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-255 Integrado pandas           1 núcleo               rep 1: 20.229 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-256 Integrado pandas           1 núcleo               rep 2: 14.441 s  OK
+Filas después del despivoteo (6 por fila original): 11,931,744
+Filas con precio informado: 4,247,596
+  RUN-257 Integrado pandas           1 núcleo               rep 3: 28.729 s  OK
+  Concordancia: 18 de 18 filas coinciden con el DW
+
+Resumen guardado en C:\Users\Imanol\Downloads\BDABD\Proyecto_Caso7_Combustibles\08_Experimento\resultados\resumen.csv (30 escenarios)

@@ -1,0 +1,40 @@
+Changed database context to 'DW_PreciosCombustibles'.
+
+(79 rows affected)
+Prueba Resultado
+------ ---------
+Lectura de DimEmpresa sin datos restringidos 9715
+Lectura del hecho de precios 1061834
+
+(2 rows affected)
+Prueba Resultado
+------ ---------
+Lectura de RazonSocial DENEGADA (correcto)
+
+(1 rows affected)
+Prueba Resultado
+------ ---------
+Lectura de etl.Incidencia DENEGADA (correcto)
+
+(1 rows affected)
+
+(0 rows affected)
+Prueba Resultado
+------ ---------
+Borrado en dw.DimProducto DENEGADO (correcto)
+
+(1 rows affected)
+Esquema Tabla Columnas SinDescripcion
+------- ----- -------- --------------
+dw DimEmpresa 5 0
+dw DimLocal 7 0
+dw DimProducto 7 0
+dw DimTiempo 13 0
+dw DimTipoEstablecimiento 4 0
+dw DimUbicacion 5 0
+dw FactOfertaRegistrada 9 0
+dw FactPrecioDiario 6 0
+etl Ejecucion 5 0
+etl Incidencia 8 0
+
+(10 rows affected)

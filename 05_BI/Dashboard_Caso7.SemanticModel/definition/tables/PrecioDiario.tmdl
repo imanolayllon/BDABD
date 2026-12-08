@@ -1,0 +1,70 @@
+table PrecioDiario
+	lineageTag: 6a8c6408-ad0c-590b-b437-efd0d46b635f
+
+	column TiempoKey
+		dataType: int64
+		isHidden
+		lineageTag: 19c4c628-56c5-57ed-ae2e-d2bd5039a957
+		summarizeBy: none
+		sourceColumn: TiempoKey
+
+		annotation SummarizationSetBy = User
+
+	column LocalKey
+		dataType: int64
+		isHidden
+		lineageTag: f4df19aa-95f2-520c-a49c-48f3b7c6f7d3
+		summarizeBy: none
+		sourceColumn: LocalKey
+
+		annotation SummarizationSetBy = User
+
+	column ProductoKey
+		dataType: int64
+		isHidden
+		lineageTag: 07e9ea00-6f59-5e8d-9989-9be78fed45ff
+		summarizeBy: none
+		sourceColumn: ProductoKey
+
+		annotation SummarizationSetBy = User
+
+	column Precio
+		dataType: double
+		isHidden
+		formatString: \S\/\ #,0.00
+		lineageTag: d53f4785-e194-59c5-83f9-ac5b0b0f05c7
+		summarizeBy: none
+		sourceColumn: Precio
+
+		annotation SummarizationSetBy = User
+
+	column EsAtipico
+		dataType: boolean
+		isHidden
+		lineageTag: babc1d8e-28bf-5a06-864a-2efc0ba85efd
+		summarizeBy: none
+		sourceColumn: EsAtipico
+
+		annotation SummarizationSetBy = User
+
+	column IdOrigen
+		dataType: int64
+		isHidden
+		lineageTag: 36fd125b-e672-53c3-aef7-dab88381c50c
+		summarizeBy: none
+		sourceColumn: IdOrigen
+
+		annotation SummarizationSetBy = User
+
+	partition PrecioDiario = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="FactPrecioDiario"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"TiempoKey", "LocalKey", "ProductoKey", "Precio", "EsAtipico", "IdOrigen"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,80 @@
+table Local
+	lineageTag: 11b15915-044d-5ec7-8974-ad0df2f3128d
+
+	column LocalKey
+		dataType: int64
+		isHidden
+		lineageTag: 4a2f6e21-2b2d-55f0-8831-25c6d8d0860b
+		summarizeBy: none
+		sourceColumn: LocalKey
+
+		annotation SummarizationSetBy = User
+
+	column CodigoLocalAnon
+		dataType: string
+		lineageTag: 31a14301-875b-53f0-b9d5-5fc4f29cc4ac
+		summarizeBy: none
+		sourceColumn: CodigoLocalAnon
+
+		annotation SummarizationSetBy = User
+
+	column PerfilOferta
+		dataType: string
+		lineageTag: f2059829-db21-568b-b5b7-c9a9586e97f7
+		summarizeBy: none
+		sourceColumn: PerfilOferta
+
+		annotation SummarizationSetBy = User
+
+	column NumProductos
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ed98534-66c4-56df-b72f-03f9ece8e4f9
+		summarizeBy: none
+		sourceColumn: NumProductos
+
+		annotation SummarizationSetBy = User
+
+	column DiasConReporte
+		dataType: int64
+		formatString: 0
+		lineageTag: 86934f15-af68-5aeb-b4eb-c36b069971d9
+		summarizeBy: none
+		sourceColumn: DiasConReporte
+
+		annotation SummarizationSetBy = User
+
+	column PrimerReporte
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: af3b2625-a8c8-5126-858e-5c8160c94332
+		summarizeBy: none
+		sourceColumn: PrimerReporte
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column UltimoReporte
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8ef930e7-261a-5de6-852a-77efd3b62809
+		summarizeBy: none
+		sourceColumn: UltimoReporte
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Local = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimLocal"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"LocalKey", "CodigoLocalAnon", "PerfilOferta", "NumProductos", "DiasConReporte", "PrimerReporte", "UltimoReporte"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

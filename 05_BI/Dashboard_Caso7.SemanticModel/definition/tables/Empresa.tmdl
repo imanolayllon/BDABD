@@ -1,0 +1,40 @@
+table Empresa
+	lineageTag: 6b32bffb-90b9-519c-a875-c2570ee85b26
+
+	column EmpresaKey
+		dataType: int64
+		isHidden
+		lineageTag: 6bc125ba-45c8-57c9-bf0e-2260a0ace1a0
+		summarizeBy: none
+		sourceColumn: EmpresaKey
+
+		annotation SummarizationSetBy = User
+
+	column TipoContribuyente
+		dataType: string
+		lineageTag: 3d32a52b-fde0-5085-8e47-98bab1a4fe67
+		summarizeBy: none
+		sourceColumn: TipoContribuyente
+
+		annotation SummarizationSetBy = User
+
+	column RucValido
+		dataType: boolean
+		lineageTag: 294afb58-137d-57b0-9879-ee7b570ca29e
+		summarizeBy: none
+		sourceColumn: RucValido
+
+		annotation SummarizationSetBy = User
+
+	partition Empresa = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = Origen{[Schema="dw", Item="DimEmpresa"]}[Data],
+				    Columnas = Table.SelectColumns(Datos, {"EmpresaKey", "TipoContribuyente", "RucValido"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

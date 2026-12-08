@@ -1,0 +1,86 @@
+table EjecucionPipeline
+	lineageTag: 9815c28d-4608-58f4-8834-89d6bf120454
+
+	column Corrida
+		dataType: dateTime
+		formatString: dd/mm/yyyy hh:nn:ss
+		lineageTag: cff53412-4cc9-53e7-a712-c0840c06b21d
+		summarizeBy: none
+		sourceColumn: Corrida
+
+		annotation SummarizationSetBy = User
+
+	column Paso
+		dataType: int64
+		formatString: 0
+		lineageTag: 074fb496-f92e-5ff4-8221-d99738501e4f
+		summarizeBy: none
+		sourceColumn: Paso
+
+		annotation SummarizationSetBy = User
+
+	column Nombre
+		dataType: string
+		lineageTag: b8736812-0973-550b-ab47-3af3f36cee76
+		summarizeBy: none
+		sourceColumn: Nombre
+		sortByColumn: Paso
+
+		annotation SummarizationSetBy = User
+
+	column Ruta
+		dataType: string
+		lineageTag: 0fac3b80-5971-52c7-8c93-77d00183a3db
+		summarizeBy: none
+		sourceColumn: Ruta
+
+		annotation SummarizationSetBy = User
+
+	column Inicio
+		dataType: dateTime
+		formatString: hh:nn:ss
+		lineageTag: 34ae57e7-f09c-5147-803d-8a3331cf0d07
+		summarizeBy: none
+		sourceColumn: Inicio
+
+		annotation SummarizationSetBy = User
+
+	column Fin
+		dataType: dateTime
+		formatString: hh:nn:ss
+		lineageTag: 12cfec16-efde-531c-a6eb-2ad7fd947494
+		summarizeBy: none
+		sourceColumn: Fin
+
+		annotation SummarizationSetBy = User
+
+	column Segundos
+		dataType: double
+		isHidden
+		formatString: 0.0
+		lineageTag: 1ef8865a-cab9-563f-818b-094030ebeac3
+		summarizeBy: none
+		sourceColumn: Segundos
+
+		annotation SummarizationSetBy = User
+
+	column Estado
+		dataType: string
+		lineageTag: c3231bbe-b879-5f06-b379-308728b43989
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = User
+
+	partition EjecucionPipeline = m
+		mode: import
+		source =
+				let
+				    Origen = Sql.Database(Servidor, BaseDatos),
+				    Datos = try Origen{[Schema="etl", Item="EjecucionPipeline"]}[Data] otherwise #table(type table [Corrida = datetime, Paso = Int64.Type, Nombre = text, Ruta = text, Inicio = datetime, Fin = datetime, Segundos = number, Estado = text], {}),
+				    Columnas = Table.SelectColumns(Datos, {"Corrida", "Paso", "Nombre", "Ruta", "Inicio", "Fin", "Segundos", "Estado"})
+				in
+				    Columnas
+
+	annotation PBI_ResultType = Table
+

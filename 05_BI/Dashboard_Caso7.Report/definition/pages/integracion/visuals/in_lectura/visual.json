@@ -1,0 +1,127 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "in_lectura",
+  "position": {
+    "x": 12,
+    "y": 532,
+    "z": 6000,
+    "height": 180,
+    "width": 1256,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "El GNV (cobertura 3.83 %) y el GLP a granel (28.04 %) son los productos con menos distritos con oferta y también los de mayor tasa de atípicos (3.26 % y 2.73 %); el GLP a granel es, además, el de mayor dispersión entre locales (CV 11.49 %). Los productos con oferta amplia (diésel, gasolinas y GLP envasado) tienen tasas de atípicos de 1 % o menos. Limitaciones: la oferta es de junio de 2024 y los precios de 2026; los locales de precios son anónimos y no se pueden ubicar en un distrito, por eso el cruce solo es posible por producto. Un precio elevado o distinto al promedio no demuestra una práctica irregular: estas visuales señalan dónde revisar, no conclusiones.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#1f2328"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#dfe2e6'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

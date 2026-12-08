@@ -1,0 +1,25 @@
+# Entorno del proyecto Caso 7. Crear con:   conda env create -f environment.yml
+# Actualizar uno existente:                 conda env update -n etl_bi -f environment.yml
+# Además se necesita (fuera de conda): SQL Server con sqlcmd, ODBC Driver 18 for SQL Server,
+# Java 17 o superior (para Spark) y Power BI Desktop.
+name: etl_bi
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # ETL y conexión al DW
+      - pandas==3.0.6
+      - sqlalchemy==2.0.52
+      - pyodbc==5.3.0
+      # Notebooks
+      - jupyterlab==4.6.4
+      - ipykernel==7.3.0
+      - nbclient==0.11.0
+      - nbformat==5.11.0
+      # Extensión con Spark
+      - pyspark==4.2.0
+      # Orquestador (monitor en consola) y pruebas automáticas
+      - rich==15.0.0
+      - pytest==9.2.0
